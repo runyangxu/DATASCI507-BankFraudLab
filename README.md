@@ -2,7 +2,7 @@
 
 BankFraudLab is a DATASCI 507 course project that measures whether transaction history improves fraud detection under temporal shift. It uses Toloka's public synthetic CardHistory-Fraud and serves trained bundles through a Django risk-management demo.
 
-**[IEEE paper](BankFraudLabPaper/BankFraudLab.pdf)** · **[Project workflow](#project-workflow)** · **[Quick start](#quick-start)** · **[Dataset](#cohort-and-features)** · **[Experiments](#train-and-evaluate)** · **[Django operation](#run-the-django-demo)** · **[Python entry points](#python-entry-points)**
+**[IEEE paper](BankFraudLabPaper/BankFraudLab.pdf)** · **[Project workflow](#project-workflow)** · **[Quick start](#quick-start)** · **[Dataset](#cohort-and-features)** · **[Experiments](#train-and-evaluate)** · **[Django operation](#run-the-django-demo)** · **[Codebase](#codebase)**
 
 ## Project workflow
 
@@ -195,18 +195,58 @@ After Django starts, open `http://127.0.0.1:8000/` on the same machine and sign 
 | Merchant city | Gainesville |
 | Merchant state | FL |
 
-## Python entry points
+## Codebase
 
-| Entry point | Purpose |
+Start with [`src/data/pipeline.py`](src/data/pipeline.py) for data preparation, [`src/train.py`](src/train.py) for one experiment, [`src/benchmark.py`](src/benchmark.py) for T1–T4, or [`banking_system/manage.py`](banking_system/manage.py) for Django.
+
+<details>
+<summary>Data pipeline and features</summary>
+
+| File | Role |
 | --- | --- |
-| `python -m src.data.download` | Download and verify the pinned dataset. |
-| `python -m src.data.pipeline` | Run the final audit and build the feature store and history indexes. |
-| `python -m src.pretrain` | Train a TabBERT encoder for one feature and history setting. |
-| `python -m src.train` | Train and evaluate one configuration and write its model bundle. |
-| `python -m src.benchmark` | List or run configurations across T1–T4. |
-| `python -m src.tune` | Search a model's parameter grid using validation AP. |
-| `python -m src.interpret` | Export benchmark summaries from saved predictions. |
-| `python banking_system/manage.py` | Migrate the database, load the fixture, perform system checks, or start Django. |
+| [`src/data/download.py`](src/data/download.py) | Downloads and verifies the pinned dataset. Run with `python -m src.data.download`. |
+| [`src/data/pipeline.py`](src/data/pipeline.py) | Runs the audit and prepares the shared feature store. Run with `python -m src.data.pipeline`. |
+| [`src/data/audit.py`](src/data/audit.py) | Audits the source and final supervised cohort for synthetic artifacts. |
+| [`src/data/preprocess.py`](src/data/preprocess.py) | Defines the eligible labels, observable historical events, and time splits. |
+| [`src/data/features.py`](src/data/features.py) | Defines the Strict Behavioral and Full transaction features. |
+| [`src/data/history.py`](src/data/history.py) | Indexes prior transactions by card and user and builds scoped history features. |
+| [`src/data/dataset.py`](src/data/dataset.py) | Builds the shared transaction store and supplies tabular, sequence, and tokenized inputs. |
+
+</details>
+
+<details>
+<summary>Training, benchmark, and evaluation</summary>
+
+| File | Role |
+| --- | --- |
+| [`configs/benchmark.yaml`](configs/benchmark.yaml) | Defines the benchmark settings, model parameters, and training options. |
+| [`src/train.py`](src/train.py) | Trains and evaluates one configuration and saves its model bundle. Run with `python -m src.train`. |
+| [`src/benchmark.py`](src/benchmark.py) | Plans and runs T1–T4, reusing overlapping configurations. Run with `python -m src.benchmark`. |
+| [`src/pretrain.py`](src/pretrain.py) | Pretrains and reuses TabBERT checkpoints for matching input settings. Run with `python -m src.pretrain`. |
+| [`src/encode.py`](src/encode.py) | Assembles tabular inputs and selects nested training subsets for T4. |
+| [`src/tune.py`](src/tune.py) | Ranks hyperparameter settings by 2017 validation AP. Run with `python -m src.tune`. |
+| [`src/evaluate.py`](src/evaluate.py) | Computes shared evaluation metrics and derives thresholds from validation scores. |
+| [`src/interpret.py`](src/interpret.py) | Exports benchmark summaries, curves, and interpretation from completed runs. Run with `python -m src.interpret`. |
+| [`src/architectures/`](src/architectures) | Contains the logistic regression, XGBoost, and neural model implementations plus the PyTorch dataset adapter. |
+| [`scripts/`](scripts) | Contains Slurm launchers and scripts for data preparation, training, and reports. |
+
+</details>
+
+<details>
+<summary>Django and model serving</summary>
+
+| File | Role |
+| --- | --- |
+| [`banking_system/manage.py`](banking_system/manage.py) | Runs migrations, loads the demo fixture, checks the project, and starts Django. |
+| [`banking_system/config/`](banking_system/config) | Contains project settings, routes, and the WSGI entry point. |
+| [`banking_system/transactions/models.py`](banking_system/transactions/models.py) | Defines customers, cards, transactions, risk records, and risk policies. |
+| [`banking_system/transactions/services.py`](banking_system/transactions/services.py) | Retrieves customer history, calls the predictor, and applies the active risk policy. |
+| [`views.py`](banking_system/transactions/views.py), [`serializers.py`](banking_system/transactions/serializers.py), and [`templates/`](banking_system/transactions/templates) | Handle the browser pages and REST API. |
+| [`banking_system/transactions/admin.py`](banking_system/transactions/admin.py) | Exposes model selection, risk thresholds, and transaction records in Django Admin. |
+| [`src/inference.py`](src/inference.py) | Reconstructs model inputs from one transaction and its history, then returns a risk score. |
+| [`src/registry.py`](src/registry.py) and [`src/decision.py`](src/decision.py) | Load trained model bundles and map scores to Approve, Review, or Hold. |
+
+</details>
 
 ## Sources
 
