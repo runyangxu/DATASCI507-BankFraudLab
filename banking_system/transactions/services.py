@@ -30,8 +30,16 @@ def event(row, customer_id, as_of):
 @transaction.atomic
 def score_transaction(**values):
     row = Transaction(**values)
+    Customer.objects.select_for_update().get(pk=row.card.customer_id)
+    risk = assess_transaction(row)
+    row.save()
+    risk.transaction = row
+    risk.save()
+    return row
+
+
+def assess_transaction(row):
     customer_id = row.card.customer_id
-    Customer.objects.select_for_update().get(pk=customer_id)
     policy = RiskPolicy.current()
     models = registry()
     bundle_id = policy.model_id or models.best()["id"]
@@ -51,8 +59,6 @@ def score_transaction(**values):
     thresholds = predictor.bundle["thresholds"]
     review = policy.review_threshold if policy.review_threshold is not None else thresholds["review"]
     hold = policy.hold_threshold if policy.hold_threshold is not None else thresholds["hold"]
-    row.save()
-    RiskRecord.objects.create(transaction=row, model_id=result["model_id"], score=result["score"],
-                              decision=decide(result["score"], review, hold),
-                              review_threshold=review, hold_threshold=hold)
-    return row
+    return RiskRecord(model_id=result["model_id"], score=result["score"],
+                      decision=decide(result["score"], review, hold),
+                      review_threshold=review, hold_threshold=hold)

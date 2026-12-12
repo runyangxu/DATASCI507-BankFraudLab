@@ -1,0 +1,8 @@
+Django==5.2.8
+djangorestframework==3.16.1
+gunicorn==23.0.0
+duckdb==1.4.4
+joblib==1.5.3
+numpy==2.3.5
+pyarrow==22.0.0
+xgboost-cpu==3.1.3

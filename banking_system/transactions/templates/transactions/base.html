@@ -25,10 +25,12 @@
 <body>
 <header><nav>
   <strong>BankFraudLab</strong>
-  {% if user.is_authenticated %}
+  {% if public_demo or user.is_authenticated %}
     <a href="{% url 'transaction' %}">Transaction</a>
     <a href="{% url 'customers' %}">Customer history</a>
     <a href="{% url 'performance' %}">Model performance</a>
+  {% endif %}
+  {% if user.is_authenticated and not public_demo %}
     {% if user.is_staff %}<a href="{% url 'admin:index' %}">Risk administration</a>{% endif %}
     <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Sign out</button></form>
   {% endif %}

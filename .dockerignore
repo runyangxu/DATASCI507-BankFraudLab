@@ -1,0 +1,11 @@
+*
+!requirements-hosted.txt
+!bankfraudlab_demo_assets.zip
+!scripts/
+!scripts/start_hosted_demo.sh
+!banking_system/
+!banking_system/**
+!src/
+!src/**
+**/__pycache__/
+**/*.pyc

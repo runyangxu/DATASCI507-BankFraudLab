@@ -143,6 +143,21 @@ Validation-only tuning writes a ranked candidate table without evaluating the te
 
 ## Run the Django demo
 
+### Public demo container
+
+The hosted demo runs the trained CPU model and starts with a synthetic customer and two cards.
+Visitors can score example transactions, browse the synthetic history, and view the T1–T4 benchmark results.
+The hosted demo previews scores without retaining submitted transactions. The sign-in, REST API, and risk administration are available in the local mode below.
+
+Run the same container locally from the repository root:
+
+```bash
+docker build -t bankfraudlab-demo .
+docker run --rm -p 127.0.0.1:7860:7860 bankfraudlab-demo
+```
+
+Open [the container demo](http://127.0.0.1:7860/). The container prepares a fresh demo database on startup.
+
 ### Launch locally with the saved models
 
 With the [Quick start](#quick-start) environment active, run these commands from the repository root. The CPU PyTorch wheel command below is for Linux or WSL.

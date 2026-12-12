@@ -1,7 +1,8 @@
 import csv
+from datetime import datetime
 
 from django import forms
-from django.contrib.auth.decorators import login_required
+from django.conf import settings
 from django.db import IntegrityError
 from django.shortcuts import get_object_or_404, redirect, render
 from rest_framework import generics, status
@@ -9,7 +10,7 @@ from rest_framework.response import Response
 
 from .models import Customer, Transaction
 from .serializers import CustomerSerializer, TransactionSerializer
-from .services import registry, score_transaction
+from .services import assess_transaction, registry, score_transaction
 
 
 MODEL_ERROR = "An active model bundle is required. Ask the administrator to check Risk Administration."
@@ -24,11 +25,20 @@ class TransactionForm(forms.ModelForm):
                                                    format="%Y-%m-%dT%H:%M")}
 
 
-@login_required
 def transaction_page(request):
-    form = TransactionForm(request.POST or None)
+    demo = settings.PUBLIC_DEMO
+    initial = {
+        "reference": "DEMO-1001", "card": 1, "timestamp": datetime(2019, 6, 10, 10, 15),
+        "amount": "41.00", "payment_method": "chip", "mcc": 5411, "merchant_id": 12345,
+        "merchant_city": "Gainesville", "merchant_state": "FL",
+    } if demo else None
+    form = TransactionForm(request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():
         try:
+            if demo:
+                row = form.save(commit=False)
+                risk = assess_transaction(row)
+                return render(request, "transactions/detail.html", {"transaction": row, "risk": risk})
             row = score_transaction(**form.cleaned_data)
         except (LookupError, FileNotFoundError):
             form.add_error(None, MODEL_ERROR)
@@ -39,13 +49,11 @@ def transaction_page(request):
     return render(request, "transactions/transaction.html", {"form": form})
 
 
-@login_required
 def transaction_detail(request, pk):
     row = get_object_or_404(Transaction.objects.select_related("card", "risk"), pk=pk)
-    return render(request, "transactions/detail.html", {"transaction": row})
+    return render(request, "transactions/detail.html", {"transaction": row, "risk": getattr(row, "risk", None)})
 
 
-@login_required
 def customer_page(request, pk=None):
     customers = Customer.objects.order_by("name")
     customer = get_object_or_404(customers.prefetch_related("cards"), pk=pk) if pk is not None else None
@@ -55,7 +63,6 @@ def customer_page(request, pk=None):
                   {"customers": customers, "customer": customer, "transactions": rows})
 
 
-@login_required
 def performance_page(request):
     models = registry()
     rows = []

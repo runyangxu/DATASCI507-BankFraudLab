@@ -1,6 +1,7 @@
 {% extends "transactions/base.html" %}
 {% block content %}
 <h1>Score a transaction</h1>
+{% if public_demo %}<p>Try the prefilled example or enter a synthetic transaction. Your inputs are used only for this score and are not saved.</p>{% endif %}
 <form method="post">
   {% csrf_token %}
   <fieldset>{{ form.as_p }}<button type="submit">Score transaction</button></fieldset>
