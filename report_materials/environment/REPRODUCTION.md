@@ -10,7 +10,7 @@
 
 ## Commands
 
-These commands document the original workflow. The Home and Blue paths below refer to the recorded HiPerGator setup. For portable commands and the bundled Django demo, use the [repository README](https://github.com/runyangxu/stats507-BankFraudLab#readme).
+These commands document the original workflow. The Home and Blue paths below refer to the recorded HiPerGator setup. For portable commands and the bundled Django demo, use the [repository README](https://github.com/runyangxu/DATASCI507-BankFraudLab#readme).
 
 ```bash
 repo_dir=/home/rx23.fsu/BankFraudLab

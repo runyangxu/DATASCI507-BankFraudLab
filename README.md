@@ -35,8 +35,8 @@ The published dataset and its pinned revision are documented in [the data notes]
 Use Python 3.13. Run these commands in Bash from a fresh checkout.
 
 ```bash
-git clone https://github.com/runyangxu/stats507-BankFraudLab.git
-cd stats507-BankFraudLab
+git clone https://github.com/runyangxu/DATASCI507-BankFraudLab.git
+cd DATASCI507-BankFraudLab
 python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-web.txt
