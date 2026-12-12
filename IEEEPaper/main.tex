@@ -1,0 +1,475 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite,amsmath,amssymb,graphicx,booktabs,url}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\title{BankFraudLab: A Temporal Benchmark for Transaction Fraud Detection with Cross-Card History}
+\author{\IEEEauthorblockN{Runyang Xu}\IEEEauthorblockA{University of Michigan\\runyangg@umich.edu}}
+\begin{document}
+\maketitle
+\begin{abstract}
+BankFraudLab is a unified benchmark and transaction scoring
+framework for credit card fraud detection under limited review
+capacity. Built upon CardHistory-Fraud, BankFraudLab processes
+24.94 million synthetic transactions into a chronological
+benchmark with 13.82 million supervised samples.
+We conduct 110 experiments across ten model configurations
+and four tasks: historical information, feature robustness,
+history length, and label efficiency. We compare classical
+classifiers, neural tabular models, recurrent networks,
+Transformers, and pretrained TabBERT representations.
+Same-card history improves average precision across all ten
+models in both test years. The best-performing Transformer
+achieves average precision of 0.691 and 0.660 in 2018 and
+2019, capturing 79.3\% and 80.7\% of fraudulent transactions
+under a 1\% review budget. BankFraudLab integrates the
+selected model into a Django-based banking system with
+shared offline and online feature processing, configurable
+risk thresholds, and dynamic model management.
+Code: \url{https://github.com/runyangxu/stats507-BankFraudLab}
+\end{abstract}
+
+\begin{IEEEkeywords}
+Fraud detection, temporal benchmark, transaction history,
+tabular learning, Transformer, risk management
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Credit card fraud detection is a challenging classification
+problem due to its highly imbalanced class distribution and
+limited review capacity. Previous studies have explored
+historical feature engineering, sequential modeling, and
+contextual representations to capture customer spending
+patterns and identify abnormal transaction behavior
+\cite{bahnsen2016,jurgovsky2018,padhi2021}.
+
+Publicly available large-scale transaction datasets with
+long-term customer and card histories remain limited.
+The synthetic IBM transaction dataset \cite{altman} is
+widely used in fraud detection research. Based on this
+dataset, Padhi et al. \cite{padhi2021} developed TabFormer
+and TabBERT for transaction sequence modeling.
+
+However, recent work \cite{maskova,maskovacode} identified
+several synthetic data artifacts. Original fraudulent
+transactions occurred domestically or online before 2017
+and shifted to foreign merchants from 2017 onward.
+Merchant identities and merchant category codes (MCCs)
+also showed strong associations with fraud labels.
+These patterns may affect model learning and the reliability
+of fraud detection across different years.
+
+CardHistory-Fraud \cite{toloka} extends the IBM dataset
+with additional fraud scenarios based on transaction history.
+To address the identified data issues, we exclude original
+IBM fraud and post-blocking attempts from supervised
+prediction targets. We conduct a synthetic artifact audit
+and construct two feature settings: Strict Behavioral and
+Full. To support consistent evaluation across different
+model architectures, we develop a canonical pipeline
+that generates tabular, sequential, and pretrained
+representations.
+
+Based on this pipeline, we introduce BankFraudLab, a unified
+benchmark focusing on four research questions:
+(1) How do different sources of transaction history contribute
+to fraud detection?
+(2) How do potentially biased features affect model performance?
+(3) How much historical information is needed for effective
+fraud detection?
+(4) How does label availability affect model performance?
+
+To investigate these questions, we conduct 110 experiments
+across ten model configurations under a unified temporal
+evaluation protocol. We further develop a Django-based
+banking system for transaction scoring, customer history
+retrieval, and configurable risk decisions.
+
+\section{Tasks, Metrics and Evaluation Protocol}
+\label{sec:tasks}
+
+\subsection{Problem Definition}
+
+Each transaction $i$ is represented by $(x_i,u_i,c_i,t_i,y_i)$, where $x_i$ contains observable attributes, $u_i$ and $c_i$ identify the customer and card, $t_i$ is the timestamp, and $y_i\in\{0,1\}$ is the fraud label. Given $x_i$ and history $H_i$, the model estimates
+\begin{equation}
+    s_i=f_\theta(x_i,H_i),\qquad s_i\in[0,1].
+\end{equation}
+Following temporal evaluation protocols \cite{dalpozzolo2018,maskova},
+$H_i$ contains up to $L$ recent eligible events in chronological
+order with $t_j<t_i$. We exclude historical fraud labels from
+model inputs.
+
+\subsection{Benchmark Tasks}
+
+\noindent\textbf{T1: Historical Information.}
+We compare Current Only (no history), Same-card, Other-card, and All-user. Same-card uses the target card's history, Other-card uses the customer's remaining cards, and All-user combines both.
+
+\noindent\textbf{T2: Feature Robustness.}
+We compare Strict Behavioral and Full features to assess synthetic artifacts (Section~\ref{sec:dataset}).
+
+\noindent\textbf{T3: History Length.}
+We vary the maximum number of previous transactions $L$.
+
+\noindent\textbf{T4: Data Efficiency.}
+We vary the labeled training fraction while retaining the same observable history.
+
+Table~\ref{tab:tasks} lists the controlled settings for all four tasks.
+
+\begin{table}[t]
+\caption{Benchmark tasks and controlled settings.}
+\label{tab:tasks}
+\centering
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Task & Varied factor & Fixed settings \\
+\midrule
+T1 & Current/Same/Other/All & Strict, $L=32$, 100\% \\
+T2 & Strict/Full & All-user, $L=32$, 100\% \\
+T3 & $L=10,32,64,128$ & All-user, Strict, 100\% \\
+T4 & 1/10/50/100\% & All-user, Strict, $L=32$ \\
+\bottomrule
+\end{tabular}
+\vspace{-1em}
+\end{table}
+
+\subsection{Evaluation Metrics}
+
+We use average precision (AP) as the primary metric for imbalanced classification \cite{saito2015}:
+\begin{equation}
+    \mathrm{AP}=\sum_n(R_n-R_{n-1})P_n,
+\end{equation}
+where $P_n$ and $R_n$ are precision and recall at the $n$-th operating point. We also report trapezoidal AUPRC, AUROC, and F1.
+
+To evaluate limited review capacity \cite{dalpozzolo2018,tolokablog}, we define a budget $b$. For $N$ transactions, $S_b$ contains the top $k=\max(1,\lfloor bN\rfloor)$ transactions ranked by fraud score. We compute
+\begin{equation}
+    P@b=\frac{\sum_{i\in S_b}y_i}{k},\qquad
+    R@b=\frac{\sum_{i\in S_b}y_i}{\sum_{i=1}^{N}y_i}.
+\end{equation}
+The primary review budget is 1\%. We select models and checkpoints by validation AP and apply the validation-selected F1 threshold to both test years.
+
+\section{Dataset and Canonical Pipeline}
+\label{sec:dataset}
+
+Fig.~\ref{fig:pipeline} illustrates the BankFraudLab framework, from canonical data processing and benchmark evaluation to model selection and deployment.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{BankFraudLab_Pipeline.pdf}
+    \caption{Overall framework of BankFraudLab.}
+    \label{fig:pipeline}
+    \vspace{-1em}
+\end{figure*}
+
+\vspace{-3pt}
+\subsection{Dataset Construction}
+
+CardHistory-Fraud \cite{toloka,tolokablog} extends the synthetic IBM dataset \cite{altman}. Revision \texttt{71136b34} contains 24,937,300 transactions, 105,740 fraud labels, 2,000 customers, and 6,139 cards. We exclude the partial 2020 period, original IBM fraud and post-blocking attempts from supervised prediction targets, retaining observable historical records from 1991--2019. The canonical dataset contains 24,592,473 observable events and 13,824,741 supervised samples. We use 1991--2011 for historical warm-up, 2012--2016 for training, 2017 for validation, and 2018 and 2019 as separate test sets (Table~\ref{tab:split}).
+
+\begin{table}[t]
+\caption{Temporal splits and supervised class distributions.}
+\label{tab:split}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Period & Samples & Fraud & Rate (\%) \\
+\midrule
+2012--2016 & 8,531,799 & 14,411 & 0.169 \\
+2017 & 1,767,237 & 2,464 & 0.139 \\
+2018 & 1,762,116 & 2,740 & 0.155 \\
+2019 & 1,763,589 & 3,000 & 0.170 \\
+\midrule
+Total & 13,824,741 & 22,615 & 0.164 \\
+\bottomrule
+\end{tabular}
+\vspace{-1em}
+\end{table}
+
+Merchant state is missing in 12.60\% of supervised samples,
+98.26\% have no recorded error, and merchant ZIP is unavailable.
+Median legitimate amounts are \$29.01 and \$29.14 in 2018
+and 2019, compared with \$14.28 and \$16.75 for fraud.
+We retain refunds and the natural class distribution in both
+validation and testing.
+
+\vspace{-3pt}
+\subsection{Synthetic Artifact Audit}
+
+Following \cite{maskova,maskovacode}, we examine geography, merchant identity, raw MCC, grouped MCC, and payment method using single-field baselines. For category $c$, the smoothed score is
+\begin{equation}
+    s_c=\frac{f_c+20\pi}{n_c+20},
+\end{equation}
+where $n_c$ and $f_c$ are training transaction and fraud
+counts, and $\pi$ is the overall training fraud rate used
+for unseen categories.
+
+\begin{table}[t]
+\caption{Single-field AP on the final supervised dataset.}
+\label{tab:audit}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Field & 2017 & 2018 & 2019 \\
+\midrule
+Geography      & .0045 & .0053 & .0062 \\
+Merchant ID    & .1839 & .2319 & .1953 \\
+Raw MCC        & .1376 & .1732 & .1444 \\
+Grouped MCC    & .1318 & .1662 & .1214 \\
+Payment method & .0049 & .0058 & .0068 \\
+\bottomrule
+\end{tabular}
+\vspace{-1em}
+\end{table}
+
+After filtering, the 2018 and 2019 test sets contain 29,405 and 30,349 non-online foreign transactions, respectively, with zero fraud in both groups. Merchant ID and MCC remain strongly predictive (Table~\ref{tab:audit}), motivating two feature settings.
+
+\vspace{-3pt}
+\subsection{Feature Engineering}
+
+\noindent\textbf{Strict Behavioral.}
+Current features include signed amount, signed log amount, refund and amount-shape indicators, calendar and cyclical time, payment method, and grouped MCC \cite{maskovacode}. Following \cite{bahnsen2016,maskovacode}, historical features capture transaction frequency, amount statistics, time gaps, merchant recurrence, and previous recorded declines. Temporal aggregates use 1-hour, 24-hour, 7-day, and 30-day windows within the available history. Historical amount deviation is defined as
+\begin{equation}
+    z_i=\frac{|a_i|-\mu(H_i)}{\sigma(H_i)},\quad\sigma(H_i)>0,
+\end{equation}
+where $\mu$ and $\sigma$ are the mean and population standard deviation of historical amount magnitudes.
+
+\noindent\textbf{Full.}
+Full adds raw MCC, merchant ID, city, state, and six relative-location aggregates for tabular inputs. Both settings exclude explicit domestic/foreign indicators, current transaction errors, and simulator metadata. Customer and card IDs are retrieval keys. Model-specific preprocessing handles missing and undefined values.
+
+\vspace{-3pt}
+\subsection{Model-ready Representations}
+
+The canonical pipeline generates three representations from shared transaction records and history indices.
+
+\noindent\textbf{Tabular.} Current attributes and historical aggregates form a feature vector. Strict has 18 numerical fields without history and 44 with history, plus 2 categorical fields. Full has 18 and 50 numerical fields, respectively, plus 6 categorical fields.
+
+\noindent\textbf{Sequential.} Following \cite{jurgovsky2018,tolokablog}, we construct numerical tensors of shape $[B,L+1,18]$ and categorical tensors of width 2 or 6, where $B$ is the batch size. A padding mask marks valid events, and the current transaction occupies the final position.
+
+\noindent\textbf{Tokenized.}
+Following TabBERT \cite{padhi2021}, we tokenize numerical
+and categorical fields with widths of 20 (Strict) or 24 (Full).
+We fit scaling parameters, vocabularies, and numerical bins
+on the training set.
+
+\section{Experimental Setup}
+\label{sec:experiments}
+
+\vspace{-3pt}
+\subsection{Baseline Models}
+
+We evaluate six directly encoded models and four TabBERT-based configurations. Logistic regression uses one-hot categorical encoding. XGBoost \cite{xgboost} uses histogram-based boosting with native categorical features, depth 6, and learning rate 0.15. MLP uses two 64-unit GELU layers. TabM \cite{tabm} uses eight ensemble members with shared weights and member-specific scaling and biases. LSTM \cite{lstm,jurgovsky2018} uses two recurrent layers of width 64. The Toloka-inspired Transformer \cite{tolokablog,transformer}
+uses field attention and two causal temporal Transformer
+layers (width 64, four heads, feed-forward width 256).
+A linear classifier scores the final transaction.
+
+\vspace{-3pt}
+\subsection{TabBERT Pretraining}
+
+Following TabBERT \cite{padhi2021}, each field token receives a 16-dimensional embedding and a learned field-type embedding. A field Transformer produces a 64-dimensional transaction vector, followed by two temporal Transformer layers. We mask 15\% of eligible tokens and reconstruct them with field-specific classification heads. Each pretraining configuration uses 250,000 training-period events for three epochs.
+
+We share eight pretrained checkpoints across compatible configurations. The encoder is frozen during supervised training. TabBERT+MLP and TabBERT+TabM use the current contextual embedding; TabBERT+LSTM and TabBERT+Transformer use the embedding sequence.
+
+\vspace{-3pt}
+\subsection{Training Configuration}
+
+Neural models use AdamW (learning rate 0.001, weight decay 0.01, dropout 0.1, gradient clipping 2.0) for up to five epochs with patience two. XGBoost uses at most 250 rounds with patience 20, and logistic regression uses LBFGS with up to 150 iterations. All experiments use seed 507. T4 uses nested class-stratified subsets of 85,317, 853,179, 4,265,899, and 8,531,799 labels with a fixed TabBERT pretraining budget. Reusing common configurations reduces 140 model--condition combinations to 110 distinct runs.
+
+\section{Experimental Results}
+\vspace{-3pt}
+\subsection{Overall Model Comparison}
+
+Table~\ref{tab:overall} presents the configuration of each model selected by 2017 validation AP. The Toloka-inspired Transformer achieves the highest AP in validation and both test years, followed by LSTM in test AP. The selected Transformer uses Strict Behavioral features, all-user history with $L=128$, and 124,209 trainable parameters. Frozen TabBERT representations yield lower test AP than their corresponding directly trained models in this comparison.
+
+\begin{table*}[t]
+\caption{Representative model configurations selected by 2017 validation AP. Test results are reported independently by year.}
+\label{tab:overall}
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Model & 2017 AP & 2018 AP & 2018 Recall@1\% & 2019 AP & 2019 Recall@1\% \\\midrule
+Toloka Transformer & \textbf{0.649} & \textbf{0.691} & \textbf{79.3\%} & \textbf{0.660} & \textbf{80.7\%} \\
+LSTM & 0.621 & 0.661 & 74.6\% & 0.608 & 73.3\% \\
+TabBERT + Transformer & 0.615 & 0.660 & 76.5\% & 0.605 & 74.6\% \\
+TabBERT + LSTM & 0.595 & 0.638 & 71.8\% & 0.583 & 69.9\% \\
+XGBoost & 0.576 & 0.618 & 73.4\% & 0.570 & 71.5\% \\
+MLP & 0.561 & 0.608 & 70.5\% & 0.551 & 70.9\% \\
+TabM & 0.559 & 0.604 & 69.7\% & 0.568 & 71.4\% \\
+TabBERT + MLP & 0.416 & 0.479 & 59.1\% & 0.459 & 59.6\% \\
+TabBERT + TabM & 0.409 & 0.474 & 58.2\% & 0.455 & 59.2\% \\
+Logistic Regression & 0.334 & 0.406 & 58.0\% & 0.363 & 57.6\% \\
+\bottomrule
+\end{tabular}
+\vspace{-1em}
+\end{table*}
+
+\vspace{-3pt}
+\subsection{T1: Historical Information}
+
+Table~\ref{tab:t1} compares four history sources. Same-card and all-user history improve AP over current-only prediction for all ten models in both test years. Same-card gives the highest mean AP at $L=32$, increasing AP by 0.1375 and 0.1207 in 2018 and 2019. Other-card history alone increases mean AP by 0.0425 and 0.0386. The largest same-card gains occur for the TabBERT Transformer, from 0.393 to 0.660 and from 0.357 to 0.605. These results show the value of both card-level and cross-card information.
+
+\begin{table}[t]
+\caption{AP by history source ($L=32$). Entries show 2018/2019 AP. TB denotes TabBERT. Bold marks the highest AP within each model and year.}
+\label{tab:t1}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Model & Current & Same & Other & All \\\midrule
+Toloka Trans. & .509/.489 & \textbf{.695}/\textbf{.650} & .531/.501 & .654/.615 \\
+LSTM & .502/.472 & \textbf{.661}/\textbf{.608} & .512/.480 & .634/.596 \\
+TB+Trans. & .393/.357 & \textbf{.660}/\textbf{.605} & .490/.455 & .614/.582 \\
+TB+LSTM & .412/.374 & \textbf{.638}/\textbf{.583} & .476/.442 & .618/.570 \\
+XGBoost & .516/.491 & \textbf{.618}/\textbf{.570} & .525/.486 & .599/.549 \\
+MLP & .511/.483 & \textbf{.608}/\textbf{.551} & .519/.483 & .584/.537 \\
+TabM & .514/.491 & \textbf{.604}/\textbf{.568} & .526/.501 & .573/.545 \\
+TB+MLP & .403/.366 & \textbf{.474}/.430 & .470/\textbf{.432} & .466/.423 \\
+TB+TabM & .355/.317 & .460/.420 & .453/.411 & \textbf{.462}/\textbf{.426} \\
+LR & .324/.253 & \textbf{.397}/\textbf{.315} & .363/.288 & .388/.307 \\
+\midrule
+Mean & .444/.409 & .581/.530 & .486/.448 & .559/.515 \\
+\bottomrule
+\end{tabular}
+\vspace{-1em}
+\end{table}
+
+\vspace{-3pt}
+\subsection{T2: Feature Robustness}
+
+Table~\ref{tab:t2} compares Strict Behavioral and Full features. Full improves five models in 2018 and six in 2019. The mean AP changes by $-0.0098$ and $+0.0077$, respectively. Logistic regression benefits from Full in both years, while the Toloka Transformer decreases from 0.654 to 0.602 and from 0.615 to 0.573. The effects of merchant and geographic attributes vary across model families. Strict Behavioral retains grouped MCC, which also carries predictive signal in Table~\ref{tab:audit}.
+
+\begin{table}[t]
+\caption{AP by feature setting. Entries show 2018/2019 AP. TB denotes TabBERT. Bold marks the highest AP within each model and year.}
+\label{tab:t2}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcc@{}}\toprule
+Model & Strict & Full \\\midrule
+Toloka Trans. & \textbf{.654}/\textbf{.615} & .602/.573 \\
+LSTM & \textbf{.634}/\textbf{.596} & .594/.569 \\
+TB+Trans. & \textbf{.614}/\textbf{.582} & .602/.575 \\
+TB+LSTM & \textbf{.618}/.570 & .598/\textbf{.581} \\
+XGBoost & \textbf{.599}/\textbf{.549} & .568/.539 \\
+MLP & .584/.537 & \textbf{.591}/\textbf{.557} \\
+TabM & .573/.545 & \textbf{.580}/\textbf{.556} \\
+TB+MLP & .466/.423 & \textbf{.479}/\textbf{.459} \\
+TB+TabM & .462/.426 & \textbf{.474}/\textbf{.455} \\
+LR & .388/.307 & \textbf{.406}/\textbf{.363} \\
+\midrule
+Mean & .559/.515 & .549/.523 \\
+\bottomrule
+\end{tabular}
+\vspace{-1em}
+\end{table}
+
+\vspace{-3pt}
+\subsection{T3: History Length}
+
+Table~\ref{tab:t3} presents the results for four history lengths. Increasing $L$ from 10 to 128 improves all ten models in both years, with mean AP gains of 0.0349 and 0.0410. The Toloka Transformer improves from 0.628 to 0.691 in 2018 and from 0.584 to 0.660 in 2019. Mean AP increases across the four lengths, although individual models show different patterns. For example, TabBERT+TabM achieves its highest test AP at $L=32$ in both years.
+
+\begin{table}[t]
+\caption{AP by maximum history length. Entries show 2018/2019 AP. TB denotes TabBERT. Bold marks the highest AP within each model and year.}
+\label{tab:t3}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Model & 10 & 32 & 64 & 128 \\\midrule
+Toloka Trans. & .628/.584 & .654/.615 & .670/.632 & \textbf{.691}/\textbf{.660} \\
+LSTM & .611/.569 & .634/.596 & .631/.590 & \textbf{.644}/\textbf{.605} \\
+TB+Trans. & .586/.533 & .614/.582 & .629/.586 & \textbf{.652}/\textbf{.626} \\
+TB+LSTM & .572/.525 & .618/.570 & \textbf{.641}/.589 & .633/\textbf{.591} \\
+XGBoost & .588/.547 & .599/.549 & .594/.543 & \textbf{.608}/\textbf{.576} \\
+MLP & .567/.524 & .584/.537 & .593/.544 & \textbf{.597}/\textbf{.554} \\
+TabM & .568/.539 & .573/.545 & .583/.554 & \textbf{.587}/\textbf{.559} \\
+TB+MLP & .459/.423 & .466/.423 & .482/.446 & \textbf{.489}/\textbf{.454} \\
+TB+TabM & .444/.404 & \textbf{.462}/\textbf{.426} & .455/.407 & .454/.408 \\
+LR & .383/.295 & .388/.307 & .391/.306 & \textbf{.399}/\textbf{.320} \\
+\midrule
+Mean & .541/.494 & .559/.515 & .567/.520 & .575/.535 \\
+\bottomrule
+\end{tabular}
+\vspace{-1em}
+\end{table}
+
+\vspace{-3pt}
+\subsection{T4: Data Efficiency}
+
+Table~\ref{tab:t4} reports model performance under four labeled training fractions. With 1\% of labels, XGBoost achieves AP of 0.511 and 0.453, the highest among the ten models in both years. At 100\%, the Toloka Transformer leads with 0.654 and 0.615. Increasing the label fraction from 1\% to 100\% improves mean AP by 0.2319 and 0.2336. The final increase from 50\% to 100\% adds only 0.0094 and 0.0096 on average. Most of the AP gains occur with the first 50\% of labels.
+
+\begin{table}[t]
+\caption{AP by labeled training fraction. Entries show 2018/2019 AP. TB denotes TabBERT. Bold marks the highest AP within each model and year.}
+\label{tab:t4}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Model & 1\% & 10\% & 50\% & 100\% \\\midrule
+Toloka Trans. & .469/.395 & .580/.535 & .635/.580 & \textbf{.654}/\textbf{.615} \\
+LSTM & .387/.312 & .589/.533 & .631/.594 & \textbf{.634}/\textbf{.596} \\
+TB+Trans. & .297/.273 & .525/.468 & .594/.554 & \textbf{.614}/\textbf{.582} \\
+TB+LSTM & .366/.314 & .529/.477 & .616/.566 & \textbf{.618}/\textbf{.570} \\
+XGBoost & .511/.453 & .566/.534 & .575/\textbf{.551} & \textbf{.599}/.549 \\
+MLP & .319/.274 & .543/.492 & .567/.528 & \textbf{.584}/\textbf{.537} \\
+TabM & .082/.081 & .533/.481 & .568/.530 & \textbf{.573}/\textbf{.545} \\
+TB+MLP & .285/.262 & .446/.399 & \textbf{.467}/\textbf{.428} & .466/.423 \\
+TB+TabM & .267/.222 & .423/.379 & .451/.413 & \textbf{.462}/\textbf{.426} \\
+LR & .290/.228 & \textbf{.397}/.302 & .394/\textbf{.309} & .388/.307 \\
+\midrule
+Mean & .327/.281 & .513/.460 & .550/.505 & .559/.515 \\
+\bottomrule
+\end{tabular}
+\vspace{-1em}
+\end{table}
+
+\subsection{Review Budget and Error Analysis}
+
+The selected Transformer achieves AUROC of 0.9798 and 0.9856 in 2018 and 2019. Table~\ref{tab:review} reports the results under a 1\% annual review budget. The model detects 2,174 of 2,740 frauds in 2018 and 2,421 of 3,000 in 2019. At a 0.1\% budget, precision increases to 90.69\% and 88.88\%, while recall decreases to 58.32\% and 52.23\%. These results illustrate the trade-off between review capacity and fraud coverage.
+
+\begin{table}[t]
+\caption{Selected Transformer at a one-percent annual review budget.}
+\label{tab:review}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}\toprule
+Metric & 2018 & 2019 \\\midrule
+Reviewed & 17,621 & 17,635 \\
+True positives & 2,174 & 2,421 \\
+False positives & 15,447 & 15,214 \\
+False negatives & 566 & 579 \\
+Precision (\%) & 12.34 & 13.73 \\
+Recall (\%) & 79.34 & 80.70 \\\bottomrule
+\end{tabular}
+\vspace{-1em}
+\end{table}
+
+Detected frauds have median amounts of \$3.55 and \$10.86, compared with \$40.08 and \$35.47 for missed frauds in 2018 and 2019. The share with no matching historical merchant is 67.30\% and 65.63\% among detected frauds versus 43.46\% and 47.67\% among missed frauds. Grouped MCC 54 has the most missed frauds (131 and 134), while hourly counts peak at hour 12 (50) and hour 15 (44), respectively. Current-field perturbation on 128 validation samples ranks amount, grouped MCC, and cosine clock encoding highest.
+
+\section{Banking System Implementation}
+\subsection{Architecture and Online Inference}
+
+BankFraudLab uses Django 5.2.8, Django REST Framework
+3.16.1, and SQLite. The database stores customers, cards,
+transactions, risk policies, and risk records. A model
+registry manages bundles containing weights, preprocessing
+parameters, feature settings, and validation metrics,
+and selects the active bundle.
+
+For each new transaction, the scoring service validates inputs, retrieves eligible history, applies shared offline feature definitions and saved encoders, and stores the score, model, and thresholds. The web form and REST API share this service, with model bundles cached for CPU inference.
+
+\subsection{Risk Policy and Application Evaluation}
+Let $\tau_r$ and $\tau_h$ denote review and hold thresholds with $0\leq\tau_r\leq\tau_h\leq1$. The decision function is
+\begin{equation}
+ D(s)=\begin{cases}
+ \mathrm{APPROVE},&s<\tau_r,\\
+ \mathrm{REVIEW},&\tau_r\leq s<\tau_h,\\
+ \mathrm{HOLD},&s\geq\tau_h.
+ \end{cases}
+\end{equation}
+The default thresholds are the 99th and 99.9th percentiles of validation scores. The selected model uses $\tau_r=0.025514$ and $\tau_h=0.365558$. Applying the fixed review threshold to the two test years triggers approximately 1.019\% and 1.020\% of transactions, including holds. These fixed operating points are distinct from the retrospective annual top-$k$ evaluation.
+
+The interface supports transaction scoring, cross-card history, benchmark results, model switching, and threshold management. All 18 application checks and six browser screenshot captures pass locally, covering input validation, duplicate rejection, authenticated scoring, history retrieval, threshold boundaries, and persistence. An example score of 0.0354 yields REVIEW. HOLD is an application-level decision.
+
+\section{Conclusion}
+BankFraudLab establishes a unified temporal benchmark for studying fraud detection with customer transaction history. Across 110 configurations, historical context consistently improves discrimination, longer histories yield additional gains, and explicit geographic and merchant identity features provide mixed benefits. The selected compact Transformer captures approximately four-fifths of fraud at a one-percent annual review budget in both test years. The Django application connects these experimental results to an operational demonstration with shared feature processing and configurable decisions. Future work can extend the benchmark to additional datasets, repeated seeds, alternative pretraining budgets and production-scale system evaluation. Our conclusions are limited to this synthetic dataset
+and a single experimental seed.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

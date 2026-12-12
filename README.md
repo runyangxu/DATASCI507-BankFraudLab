@@ -2,6 +2,20 @@
 
 BankFraudLab is a STATS 507 course project that measures whether transaction history improves fraud detection under temporal shift. It uses Toloka's public synthetic CardHistory-Fraud and serves trained bundles through a Django risk-management demo.
 
+**[IEEE paper](IEEEPaper/BankFraudLab.pdf)** · **[Project workflow](#project-workflow)** · **[Quick start](#quick-start)** · **[Dataset](#cohort-and-features)** · **[Experiments](#train-and-evaluate)** · **[Django operation](#run-the-django-demo)** · **[Python entry points](#python-entry-points)**
+
+## Project workflow
+
+![The original BankFraudLab pipeline figure from the IEEE paper](IEEEPaper/BankFraudLab_Pipeline.png)
+
+[Original vector figure from the paper](IEEEPaper/BankFraudLab_Pipeline.pdf)
+
+1. Download the pinned CardHistory-Fraud release and verify the publisher checksums.
+2. Audit synthetic artifacts, filter supervised labels, and create the chronological train, validation, and test splits.
+3. Build the shared transaction feature store and causal history indexes for tabular, sequence, and TabBERT inputs.
+4. Train and evaluate 110 distinct configurations across four benchmark tasks. Use 2017 validation AP to select configurations, then report 2018 and 2019 independently.
+5. Load the selected bundle into Django to score transactions, apply review and hold thresholds, and save decisions in SQLite.
+
 ## View the project on GitHub
 
 The Django demo scores card transactions, shows customer history across cards, and lets an administrator change the model and risk thresholds. The screenshots below show the running app. See the [screen-by-screen walkthrough](report_materials/system/SYSTEM.md) for the rest of the interface and the tested API behavior.
@@ -15,6 +29,20 @@ The Django demo scores card transactions, shows customer history across cards, a
 - The [report materials archive](report_materials.zip) contains the exported CSVs, configurations, system checks, and screenshots.
 
 The published dataset and its pinned revision are documented in [the data notes](report_materials/data/DATA.md). Use the downloader below to reproduce the full experiments. The small Django demo uses its bundled fixture and weights.
+
+## Quick start
+
+Use Python 3.13. Run these commands in Bash from a fresh checkout.
+
+```bash
+git clone https://github.com/runyangxu/stats507-BankFraudLab.git
+cd stats507-BankFraudLab
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-web.txt
+```
+
+To score a transaction with the released weights, continue to [Run the Django demo](#run-the-django-demo). To reproduce the benchmark, start with [the data pipeline](#reproduce-the-data-pipeline).
 
 ## Reproduce the data pipeline
 
@@ -115,12 +143,55 @@ Validation-only tuning writes a ranked candidate table without evaluating the te
 
 ## Run the Django demo
 
-    export BANKFRAUD_WORK_DIR="$work_dir"
-    .venv/bin/python banking_system/manage.py migrate
-    .venv/bin/python banking_system/manage.py createsuperuser
-    .venv/bin/python banking_system/manage.py runserver 127.0.0.1:8000
+### Launch locally with the saved models
 
-Sign in and use Django Admin to create a demo customer and one or more card references. The Transaction page and `POST /api/transactions/` score and persist a transaction. Customer history includes all the customer's cards. The Model Performance page reads benchmark results. In Risk Administration, select a model bundle and optional score thresholds. The default bundle is selected by 2017 AP. Each saved risk record includes the model ID and thresholds in effect for that decision.
+With the [Quick start](#quick-start) environment active, run these commands from the repository root. The CPU PyTorch wheel command below is for Linux or WSL.
+
+```bash
+python -m pip install torch==2.9.1+cpu \
+  --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+python -m zipfile -e bankfraudlab_demo_assets.zip .
+export BANKFRAUD_WORK_DIR="$PWD/bankfraudlab_demo_assets"
+export BANKFRAUD_DATABASE="$BANKFRAUD_WORK_DIR/demo.sqlite3"
+python banking_system/manage.py migrate
+python banking_system/manage.py loaddata "$BANKFRAUD_WORK_DIR/demo_fixture.json"
+python banking_system/manage.py createsuperuser
+BANKFRAUD_DEBUG=1 python banking_system/manage.py runserver 127.0.0.1:8000
+```
+
+Open [the local app](http://127.0.0.1:8000/) and sign in with the superuser you created. The demo archive contains the validation-selected Transformer, an XGBoost baseline, the benchmark table, and a synthetic customer with two cards. To use the original HiPerGator artifacts instead, set BANKFRAUD_WORK_DIR to the project directory on Blue and choose a separate writable SQLite path with BANKFRAUD_DATABASE.
+
+### Operate the demo
+
+1. Open **Customer History**, then choose **Demo Customer** to view the transaction history across both cards.
+2. Open **Transaction**, enter the sample below, and submit. The result shows the score, selected model, and Approve, Review, or Hold decision. The saved score and decision also appear in the customer's history.
+3. Open **Risk Administration**, choose **Risk policies** in Django Admin, and select a model bundle. Enter both thresholds or leave both blank to use the bundle defaults. The review threshold must not exceed the hold threshold. To demonstrate an override, set both to zero and submit the same example with a new reference. The result will be Hold. Restore the defaults after the demo by clearing both thresholds.
+4. Open **Model Performance** for the T1–T4 benchmark results. The transaction API supports GET and POST at `/api/transactions/`. Customer history is available at `/api/customers/<pk>/`. The UI and API require sign-in. [System architecture and API contract](report_materials/system/SYSTEM.md)
+
+| Transaction field | Example value |
+| --- | --- |
+| Reference | DEMO-1001 (use a new reference each time) |
+| Card | DEMO-CARD-A |
+| Timestamp | 2019-06-10 10:15 |
+| Amount | 41.00 |
+| Payment method | Chip |
+| MCC | 5411 |
+| Merchant ID | 12345 |
+| Merchant city | Gainesville |
+| Merchant state | FL |
+
+## Python entry points
+
+| Entry point | Purpose |
+| --- | --- |
+| `python -m src.data.download` | Download and verify the pinned dataset. |
+| `python -m src.data.pipeline` | Run the final audit and build the feature store and history indexes. |
+| `python -m src.pretrain` | Train a TabBERT encoder for one feature and history setting. |
+| `python -m src.train` | Train and evaluate one configuration and write its model bundle. |
+| `python -m src.benchmark` | List or run configurations across T1–T4. |
+| `python -m src.tune` | Search a model's parameter grid using validation AP. |
+| `python -m src.interpret` | Export benchmark summaries from saved predictions. |
+| `python banking_system/manage.py` | Migrate the database, load the fixture, perform system checks, or start Django. |
 
 ## Sources
 

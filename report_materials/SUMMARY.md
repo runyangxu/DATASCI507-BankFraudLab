@@ -1,68 +1,68 @@
-# BankFraudLab 论文材料摘要
+# BankFraudLab report materials
 
-## 数据与实验协议
+## Dataset and protocol
 
-固定版本的 Toloka CardHistory-Fraud 含 **24,937,300** 笔原始交易、105,740 个原始正类。项目保留 1991–2019 的 **24,592,473** 笔可观察事件，2020 的 344,827 笔不进入事件流。1991–2011 只用作历史；2012–2019 对 IBM 原始欺诈与已封卡尝试保留事件、排除监督标签。最终 13,824,741 个监督样本含 22,615 个欺诈。2012–2016 训练 8,531,799/14,411，2017 验证 1,767,237/2,464，2018 测试 1,762,116/2,740，2019 测试 1,763,589/3,000。后三组欺诈率分别为 0.13943%、0.15549%、0.17011%。商户州在最终监督队列中缺失 12.60%，商户 ZIP 未随该数据版本发布。[数据定义与表格](data/DATA.md)
+The pinned Toloka CardHistory-Fraud release contains **24,937,300** transactions and 105,740 source positives. The project retains **24,592,473** observable events from 1991–2019. The 344,827 transactions from 2020 are outside the event stream. The 1991–2011 period supplies historical warm-up. Original IBM fraud and blocked-card attempts in 2012–2019 remain observable events without supervised labels. The resulting supervised cohort has **13,824,741** examples and **22,615** frauds. Counts of transactions/frauds are 8,531,799/14,411 for training in 2012–2016, 1,767,237/2,464 for validation in 2017, 1,762,116/2,740 for the 2018 test, and 1,763,589/3,000 for the 2019 test. Validation and test fraud rates are 0.13943%, 0.15549%, and 0.17011%, respectively. Merchant state is missing for 12.60% of supervised rows. Merchant ZIP is absent from the source release. [Dataset details](data/DATA.md)
 
-分别按年评估。2017 AP 选择 checkpoint 或运行代表配置。2017 的最大 F1 阈值与分数的 99%/99.9% 分位阈值用于 2018 和 2019 的固定操作点。独立的 top-k 预算按分数降序，row_id 解同分。所有模型共用时序切分，编码词表、缩放及数值分箱只从监督训练队列拟合；历史只取当前时间之前的可观察事件。数据效率预算按类采样、保持嵌套；TabBERT 预训练仍使用固定的 250,000 个未使用标签的训练期事件。[实验协议](experiments/PROTOCOL.md)
+Evaluation runs separately by year. Validation AP in 2017 selects checkpoints and representative configurations. The 2017 maximum-F1 and 99th/99.9th score percentile thresholds are held fixed on the test years. Independent top-k review budgets rank by descending score and break ties using row ID. All models share splits, strictly earlier observable history, and training-only encoders. The label-efficiency subsets are stratified and nested. TabBERT pretraining keeps its budget fixed at 250,000 unlabeled training-period events. [Protocol](experiments/PROTOCOL.md)
 
-## 已有实验的主要发现
+## Benchmark findings
 
-共核对 **110 个独立运行、140 个任务归属、330 组运行–年份指标**。每类模型的默认配置在 T1–T4 共享一次。以下差异是十个模型等权计算的模型内配对 AP 差；0.01 为 1 个 AP 百分点。
+The export covers **110 unique runs**, **140 task memberships**, and **330 run-year metric records**. Each model's default configuration is shared across T1–T4. The table reports mean paired AP changes within each model, with the ten models weighted equally. A change of 0.01 equals one AP percentage point.
 
-| 比较 | 2017 平均 AP 差 | 2018 平均 AP 差 | 2019 平均 AP 差 |
+| Comparison | Mean ΔAP 2017 | Mean ΔAP 2018 | Mean ΔAP 2019 |
 |---|---:|---:|---:|
-| T1 same-card 对 current | +0.14769 | +0.13754 | +0.12067 |
-| T1 other-card 对 current | +0.04146 | +0.04250 | +0.03855 |
-| T1 all-user 对 current | +0.12266 | +0.11532 | +0.10570 |
-| T2 Full 对 Strict | −0.00695 | −0.00980 | +0.00767 |
-| T3 L=128 对 L=10 | +0.03847 | +0.03494 | +0.04100 |
-| T4 50% 对 1% 标签 | +0.21920 | +0.22249 | +0.22400 |
-| T4 100% 对 1% 标签 | +0.22841 | +0.23191 | +0.23358 |
+| T1 Same-card vs. current | +0.14769 | +0.13754 | +0.12067 |
+| T1 Other-card vs. current | +0.04146 | +0.04250 | +0.03855 |
+| T1 All-user vs. current | +0.12266 | +0.11532 | +0.10570 |
+| T2 Full vs. Strict | −0.00695 | −0.00980 | +0.00767 |
+| T3 L=128 vs. L=10 | +0.03847 | +0.03494 | +0.04100 |
+| T4 50% vs. 1% labels | +0.21920 | +0.22249 | +0.22400 |
+| T4 100% vs. 1% labels | +0.22841 | +0.23191 | +0.23358 |
 
-同卡和全用户历史相对只用当前交易，三年均有 10/10 模型提高 AP。仅用其他卡的过去交易时提高的模型数为 9/10、10/10、8/10。Full 相对 Strict 的优势随模型、年份变化，2018 为 5/10 模型改善，2019 为 6/10。L=128 相对 L=10 在两年测试均使 10/10 模型 AP 提高，结论受 T3 固定的 all-user/Strict 条件约束。全量标签相对 1% 在两年测试均改善 10/10 模型。50% 到全量的平均增益约为 0.009–0.010 AP。[任务明细](experiments/all_tasks.csv) · [每次运行的指标](experiments/metrics.csv)
+Same-card and all-user history improved AP over current inputs for all ten models in each year. Other-card history improved AP for 9/10, 10/10, and 8/10 models. Full improved AP for 5/10 models in 2018 and 6/10 in 2019. At the fixed all-user/Strict settings in T3, 128 prior transactions outperformed 10 for all ten models in both tests. Full labels improved on 1% for all ten models in both test years. The mean gain from 50% to full labels was about 0.009–0.010 AP. [Task results](experiments/all_tasks.csv) · [Run-year metrics](experiments/metrics.csv)
 
-以下各行先以该模型家族的 2017 AP 选一个配置，再列三年 AP。
+Each row below uses the model family's highest-2017-AP configuration.
 
-| 模型 | 2017 AP | 2018 AP | 2019 AP |
+| Model | 2017 AP | 2018 AP | 2019 AP |
 |---|---:|---:|---:|
 | Toloka Transformer | 0.64883 | 0.69102 | 0.66043 |
 | LSTM | 0.62089 | 0.66118 | 0.60769 |
-| TabBERT+Transformer | 0.61514 | 0.65960 | 0.60501 |
-| TabBERT+LSTM | 0.59531 | 0.63775 | 0.58270 |
+| TabBERT + Transformer | 0.61514 | 0.65960 | 0.60501 |
+| TabBERT + LSTM | 0.59531 | 0.63775 | 0.58270 |
 | XGBoost | 0.57578 | 0.61780 | 0.56990 |
 | MLP | 0.56063 | 0.60835 | 0.55110 |
 | TabM | 0.55899 | 0.60409 | 0.56771 |
-| TabBERT+MLP | 0.41621 | 0.47938 | 0.45902 |
-| TabBERT+TabM | 0.40879 | 0.47381 | 0.45497 |
-| Logistic | 0.33354 | 0.40552 | 0.36312 |
+| TabBERT + MLP | 0.41621 | 0.47938 | 0.45902 |
+| TabBERT + TabM | 0.40879 | 0.47381 | 0.45497 |
+| Logistic Regression | 0.33354 | 0.40552 | 0.36312 |
 
-验证最高配置为 **Toloka Transformer / all-user / Strict / L=128 / 全量标签**，共有 124,209 个训练参数。2018/2019 的 AP 是 **0.69102/0.66043**，ROC AUC 是 **0.97983/0.98563**。在 1% 审核预算下召回 **79.34%/80.70%**，精度为 **12.34%/13.73%**。同一模型在 0.1% 预算下召回为 **58.32%/52.23%**，精度为 **90.69%/88.88%**。2017 固定 review 阈值应用到两年测试的触发率为约 1.019%/1.020%。[模型选择表](curves/selected_by_2017_ap.csv) · [各预算指标](curves/review_budget.csv)
+The highest-validation-AP bundle is **Toloka Transformer with all-user history, Strict features, L=128, and all labels**. It has 124,209 trainable parameters. Its 2018/2019 AP is **0.69102/0.66043**, and ROC AUC is **0.97983/0.98563**. At 1% review, recall is **79.34%/80.70%** and precision is **12.34%/13.73%**. At 0.1% review, recall is **58.32%/52.23%** and precision is **90.69%/88.88%**. The fixed review threshold from 2017 flags about 1.019%/1.020% in 2018/2019. [Selected model configurations](curves/selected_by_2017_ap.csv) · [Budget metrics](curves/review_budget.csv)
 
-## 合成偏差与错误分析
+## Synthetic artifacts and errors
 
-最终单字段 Merchant ID 在 2018/2019 的 AP 为 **0.23190/0.19531**，Raw MCC 为 **0.17322/0.14441**，Grouped MCC 为 **0.16616/0.12142**，Geography 为 **0.00527/0.00624**。两年最终队列里非线上 foreign 样本分别 29,405 和 30,349 笔，欺诈均为 0；线上交易的欺诈率相对 domestic 更高。Strict 的 grouped MCC、支付方式及相对商户行为仍可能依赖合成机制。[审计方法与证据](audit/AUDIT.md)
+Final single-field AP for 2018/2019 is **0.23190/0.19531** for merchant ID, **0.17322/0.14441** for raw MCC, **0.16616/0.12142** for grouped MCC, and **0.00527/0.00624** for geography. The final test cohorts include 29,405 and 30,349 offline foreign transactions, with zero supervised fraud. Online fraud prevalence exceeds domestic prevalence. Strict grouped MCC, payment method, and relative merchant behavior can still depend on the synthetic generation process. [Audit details](audit/AUDIT.md)
 
-默认模型的两年测试 top-1% 共分别审核 17,621、17,635 笔。2018 为 2,174 TP、15,447 FP、566 FN；2019 为 2,421 TP、15,214 FP、579 FN。TP 的金额中位数为 3.545/10.86，FN 为 40.075/35.47。2018/2019 的 FN 绝对数最多的 grouped MCC 均为 54（131/134 笔）。截断历史中未见当前商户的比例在 TP 为 67.30%/65.63%，在 FN 为 43.46%/47.67%。保存的 2017 当前字段扰动敏感度中，该模型前三位为 amount、grouped_mcc、clock_cos。这些统计描述关联与分数敏感性。[错误队列、分层表与重要性](interpretation/INTERPRETATION.md)
+At 1% review, the default model reviewed 17,621 transactions in 2018 and 17,635 in 2019. The 2018 counts were 2,174 TP, 15,447 FP, and 566 FN. The 2019 counts were 2,421 TP, 15,214 FP, and 579 FN. Median TP amounts were 3.545/10.86, and median FN amounts were 40.075/35.47. Grouped MCC 54 had the most FNs in both years, 131/134. The merchant was absent from the capped history for 67.30%/65.63% of TPs and 43.46%/47.67% of FNs. Amount, grouped_mcc, and clock_cos ranked highest in the selected model's saved validation perturbation analysis of current fields. These results describe associations and score sensitivity. [Error analysis](interpretation/INTERPRETATION.md)
 
-## 实现与产物索引
+## Artifact index
 
-| 材料 | 内容 |
+| Material | Contents |
 |---|---|
-| [data](data/DATA.md) | 筛选前后年度/各 split 计数、金额分位及直方图、缺失 |
-| [audit](audit/AUDIT.md) | 地域、Merchant ID、Raw/Grouped MCC 偏差与单字段基线 |
-| [configs](configs/FEATURES.md) | Strict/Full 的完整公式、dtype、输入形状、历史定义与每轮 YAML |
-| [experiments](experiments/PROTOCOL.md) | T1–T4、共享配置、三年指标与训练时间 |
-| [curves](curves/CURVES.md) | 三年可直接绘图的 PR/ROC 阈值坐标及精确预算混淆计数 |
-| [模型结构](experiments/MODELS.md) | 10 种实际架构、参数量、训练超参数与 TabBERT 冻结编码方式 |
-| [interpretation](interpretation/INTERPRETATION.md) | 高风险金额、时间、商户、历史、重要性和 FP/FN |
-| [system](system/SYSTEM.md) | Django schema、API 和推理流程，18 项应用检查、6 张实际 PNG |
-| [environment](environment/REPRODUCTION.md) | 项目目录、源码指纹、Slurm 分配、软件版本、复现命令和实际引用 |
+| [Data](data/DATA.md) | Annual and split counts before and after filtering, amount quantiles and histograms, and missingness |
+| [Audit](audit/AUDIT.md) | Geography, merchant ID, raw and grouped MCC, and single-field baselines |
+| [Input contract](configs/FEATURES.md) | Strict and Full formulas, types, dimensions, history scopes, and per-run YAML |
+| [Experiments](experiments/PROTOCOL.md) | T1–T4 designs, shared configurations, metrics, and training time |
+| [Curves](curves/CURVES.md) | PR and ROC points and exact review-budget confusion counts |
+| [Models](experiments/MODELS.md) | Ten architectures, sizes, hyperparameters, and frozen TabBERT encoding |
+| [Interpretation](interpretation/INTERPRETATION.md) | Amounts, time, merchant, history, feature importance, FP, and FN |
+| [Django system](system/SYSTEM.md) | Schema, APIs, inference, 18 app checks, and six actual screenshots |
+| [Environment](environment/REPRODUCTION.md) | Repository inventory, source hashes, Slurm allocations, software, commands, and citations |
 
-## 局限性
+## Limitations
 
-- 单个合成数据版本和单个随机种子，未提供置信区间、重复种子估计或外部真实交易验证。跨年结果展示时间分布变化；结论依赖项目标签筛选与合成生成机制。
-- 严格时间戳排除同刻交易，较长的真实交易史被截断。Strict 与 Full 都可能学习合成 MCC 和行为模式。序列模型以每事件字段建模，tabular 模型用聚合结果，不同家族可见的历史属性有所差异。
-- T4 是减少下游标注样本，仍允许构建可观察历史；TabBERT 的预训练预算保持固定。TabBERT head 的对比包含冻结 encoder 和学习信号差异。由单个 split 或事后测试最大值推断总体优势存在选择局限。
-- 重要性混合 gain、系数和小样本分数扰动，能回答的解释问题各异。错误案例表按一个运行的预算选取。跨硬件训练时间包含不同预处理、验证与缓存成本。
-- PR/ROC 绘图坐标采样自既有预测，正式积分指标使用原始保存的结果。审核预算点为全部实际操作点。Django 检查覆盖本地单进程演示及实际打分，未测试生产吞吐、授权隔离或外部支付系统。
+- The benchmark uses one synthetic release and one seed. Repeated-seed estimates, confidence intervals, and external validation on real transactions are outside the saved results.
+- History excludes equal timestamps and truncates each selected scope. Strict and Full can still exploit synthetic MCC or behavioral patterns. Sequence and tabular models see different representations of some historical attributes.
+- T4 reduces downstream labeled samples while preserving observable history and the fixed TabBERT pretraining budget. TabBERT comparisons also vary downstream heads and use a frozen encoder. Test-set maxima are descriptive.
+- Feature importance uses gain, coefficient magnitude, or small-sample score perturbation, depending on family. Error examples come from one model and a defined budget. Hardware, preprocessing, validation, and caching affect timing comparisons.
+- PR and ROC coordinates are sampled from the saved scores. Formal areas use the stored metrics. Review-budget points are complete. Django testing covers the local demo and real model scoring. Production throughput, customer-level authorization, and external payment integration were not tested.
