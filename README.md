@@ -2,13 +2,13 @@
 
 BankFraudLab is a STATS 507 course project that measures whether transaction history improves fraud detection under temporal shift. It uses Toloka's public synthetic CardHistory-Fraud and serves trained bundles through a Django risk-management demo.
 
-**[IEEE paper](IEEEPaper/BankFraudLab.pdf)** · **[Project workflow](#project-workflow)** · **[Quick start](#quick-start)** · **[Dataset](#cohort-and-features)** · **[Experiments](#train-and-evaluate)** · **[Django operation](#run-the-django-demo)** · **[Python entry points](#python-entry-points)**
+**[IEEE paper](BankFraudLabPaper/BankFraudLab.pdf)** · **[Project workflow](#project-workflow)** · **[Quick start](#quick-start)** · **[Dataset](#cohort-and-features)** · **[Experiments](#train-and-evaluate)** · **[Django operation](#run-the-django-demo)** · **[Python entry points](#python-entry-points)**
 
 ## Project workflow
 
-![The original BankFraudLab pipeline figure from the IEEE paper](IEEEPaper/BankFraudLab_Pipeline.png)
+![The original BankFraudLab pipeline figure from the IEEE paper](BankFraudLabPaper/BankFraudLab_Pipeline.png)
 
-[Original vector figure from the paper](IEEEPaper/BankFraudLab_Pipeline.pdf)
+[Original vector figure from the paper](BankFraudLabPaper/BankFraudLab_Pipeline.pdf)
 
 1. Download the pinned CardHistory-Fraud release and verify the publisher checksums.
 2. Audit synthetic artifacts, filter supervised labels, and create the chronological train, validation, and test splits.
