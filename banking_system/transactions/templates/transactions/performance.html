@@ -1,0 +1,17 @@
+{% extends "transactions/base.html" %}
+{% block content %}
+<h1>Model performance</h1>
+{% if rows %}
+<div class="table-scroll"><table>
+  <thead><tr><th>Task</th><th>Model</th><th>Year</th><th>History</th><th>Features</th><th>Length</th><th>Train fraction</th><th>AP</th><th>Recall @ 1%</th></tr></thead>
+  <tbody>{% for row in rows %}
+    <tr><td>{{ row.task }}</td><td>{{ row.model }}</td><td>{{ row.year }}</td><td>{{ row.scope }}</td>
+    <td>{{ row.feature_set }}</td><td>{{ row.length }}</td><td>{{ row.fraction }}</td>
+    <td>{{ row.ap|floatformat:4 }}</td><td>{{ row.recall_at_1pct|floatformat:4 }}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% else %}
+<p>Benchmark tables become available after results are published.</p>
+{% if bundles %}<ul>{% for bundle in bundles %}<li>{{ bundle.id }} · validation AP {{ bundle.validation_ap|floatformat:4 }}</li>{% endfor %}</ul>{% endif %}
+{% endif %}
+{% endblock %}

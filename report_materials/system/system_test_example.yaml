@@ -1,0 +1,29 @@
+{
+  "default_model": "toloka_transformer-c3446806763d",
+  "tested_transactions": [
+    {
+      "transaction__reference": "DEMO-1001",
+      "score": 0.00030126937781460583,
+      "decision": "APPROVE",
+      "model_id": "toloka_transformer-c3446806763d",
+      "review_threshold": 0.02551443502306938,
+      "hold_threshold": 0.36555758118629456
+    },
+    {
+      "transaction__reference": "DEMO-1002",
+      "score": 0.03536056727170944,
+      "decision": "REVIEW",
+      "model_id": "toloka_transformer-c3446806763d",
+      "review_threshold": 0.02551443502306938,
+      "hold_threshold": 0.36555758118629456
+    },
+    {
+      "transaction__reference": "DEMO-1003",
+      "score": 0.0012980123283341527,
+      "decision": "HOLD",
+      "model_id": "toloka_transformer-c3446806763d",
+      "review_threshold": 0.0,
+      "hold_threshold": 0.0
+    }
+  ]
+}

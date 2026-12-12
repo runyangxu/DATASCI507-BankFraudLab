@@ -1,0 +1,382 @@
+txn_year,scenario,target_policy,observed_events,prediction_rows,frauds
+1991,legit,eligible_label,1562,0,
+1991,legit domestic trip,eligible_label,25,0,
+1991,legit trip abroad,eligible_label,20,0,
+1992,breached merchant,eligible_label,1,0,
+1992,legit,eligible_label,5122,0,
+1992,legit domestic trip,eligible_label,16,0,
+1993,legit,eligible_label,8334,0,
+1993,legit domestic trip,eligible_label,21,0,
+1993,legit new subscription,eligible_label,10,0,
+1993,legit trip abroad,eligible_label,64,0,
+1994,attempt on a blocked card,blocked_card_attempt,2,0,
+1994,breached merchant,eligible_label,1,0,
+1994,distributed testing: probe,eligible_label,8,0,
+1994,distributed testing: purchase,eligible_label,3,0,
+1994,legit,eligible_label,14054,0,
+1994,legit domestic trip,eligible_label,182,0,
+1994,legit new subscription,eligible_label,37,0,
+1994,legit trip abroad,eligible_label,227,0,
+1995,attempt on a blocked card,blocked_card_attempt,9,0,
+1995,breached merchant,eligible_label,2,0,
+1995,card-testing burst,eligible_label,8,0,
+1995,fraudulent recurring charge,eligible_label,8,0,
+1995,legit,eligible_label,20502,0,
+1995,legit domestic trip,eligible_label,292,0,
+1995,legit new subscription,eligible_label,74,0,
+1995,legit trip abroad,eligible_label,162,0,
+1995,network testing wave: probe,eligible_label,96,0,
+1995,network testing wave: purchase,eligible_label,20,0,
+1996,IBM's original fraud,ibm_original_fraud,10,0,
+1996,attempt on a blocked card,blocked_card_attempt,37,0,
+1996,breached merchant,eligible_label,4,0,
+1996,counterfeit card,eligible_label,4,0,
+1996,fraudulent recurring charge,eligible_label,4,0,
+1996,legit,eligible_label,29300,0,
+1996,legit domestic trip,eligible_label,530,0,
+1996,legit new subscription,eligible_label,82,0,
+1996,legit trip abroad,eligible_label,246,0,
+1996,network testing wave: probe,eligible_label,167,0,
+1996,network testing wave: purchase,eligible_label,23,0,
+1997,IBM's original fraud,ibm_original_fraud,32,0,
+1997,attempt on a blocked card,blocked_card_attempt,106,0,
+1997,breached merchant,eligible_label,2,0,
+1997,card-testing burst,eligible_label,11,0,
+1997,fraudulent recurring charge,eligible_label,5,0,
+1997,legit,eligible_label,48166,0,
+1997,legit domestic trip,eligible_label,892,0,
+1997,legit new subscription,eligible_label,141,0,
+1997,legit trip abroad,eligible_label,463,0,
+1997,network testing wave: probe,eligible_label,353,0,
+1997,network testing wave: purchase,eligible_label,65,0,
+1997,stolen card,eligible_label,14,0,
+1998,IBM's original fraud,ibm_original_fraud,32,0,
+1998,attempt on a blocked card,blocked_card_attempt,129,0,
+1998,breached merchant,eligible_label,5,0,
+1998,card-testing burst,eligible_label,12,0,
+1998,counterfeit card,eligible_label,4,0,
+1998,distributed testing: probe,eligible_label,12,0,
+1998,distributed testing: purchase,eligible_label,2,0,
+1998,fraudulent recurring charge,eligible_label,40,0,
+1998,legit,eligible_label,76604,0,
+1998,legit domestic trip,eligible_label,762,0,
+1998,legit new subscription,eligible_label,231,0,
+1998,legit trip abroad,eligible_label,647,0,
+1998,network testing wave: probe,eligible_label,637,0,
+1998,network testing wave: purchase,eligible_label,110,0,
+1998,stolen card,eligible_label,6,0,
+1999,IBM's original fraud,ibm_original_fraud,24,0,
+1999,attempt on a blocked card,blocked_card_attempt,110,0,
+1999,breached merchant,eligible_label,13,0,
+1999,card-testing burst,eligible_label,34,0,
+1999,counterfeit card,eligible_label,38,0,
+1999,distributed testing: probe,eligible_label,6,0,
+1999,distributed testing: purchase,eligible_label,1,0,
+1999,fraudulent recurring charge,eligible_label,21,0,
+1999,legit,eligible_label,116172,0,
+1999,legit domestic trip,eligible_label,1437,0,
+1999,legit new subscription,eligible_label,389,0,
+1999,legit trip abroad,eligible_label,1116,0,
+1999,network testing wave: probe,eligible_label,282,0,
+1999,network testing wave: purchase,eligible_label,55,0,
+1999,stolen card,eligible_label,12,0,
+2000,IBM's original fraud,ibm_original_fraud,167,0,
+2000,attempt on a blocked card,blocked_card_attempt,228,0,
+2000,breached merchant,eligible_label,8,0,
+2000,card-testing burst,eligible_label,33,0,
+2000,counterfeit card,eligible_label,13,0,
+2000,distributed testing: probe,eligible_label,19,0,
+2000,distributed testing: purchase,eligible_label,5,0,
+2000,fraudulent recurring charge,eligible_label,40,0,
+2000,legit,eligible_label,174365,0,
+2000,legit domestic trip,eligible_label,2299,0,
+2000,legit new subscription,eligible_label,396,0,
+2000,legit trip abroad,eligible_label,1412,0,
+2000,network testing wave: probe,eligible_label,623,0,
+2000,network testing wave: purchase,eligible_label,100,0,
+2000,stolen card,eligible_label,37,0,
+2001,IBM's original fraud,ibm_original_fraud,354,0,
+2001,attempt on a blocked card,blocked_card_attempt,595,0,
+2001,breached merchant,eligible_label,18,0,
+2001,card-testing burst,eligible_label,39,0,
+2001,counterfeit card,eligible_label,9,0,
+2001,distributed testing: probe,eligible_label,7,0,
+2001,distributed testing: purchase,eligible_label,4,0,
+2001,fraudulent recurring charge,eligible_label,34,0,
+2001,legit,eligible_label,252269,0,
+2001,legit domestic trip,eligible_label,3554,0,
+2001,legit new subscription,eligible_label,538,0,
+2001,legit trip abroad,eligible_label,1654,0,
+2001,network testing wave: probe,eligible_label,528,0,
+2001,network testing wave: purchase,eligible_label,91,0,
+2001,stolen card,eligible_label,46,0,
+2002,IBM's original fraud,ibm_original_fraud,139,0,
+2002,attempt on a blocked card,blocked_card_attempt,256,0,
+2002,breached merchant,eligible_label,36,0,
+2002,card-testing burst,eligible_label,46,0,
+2002,counterfeit card,eligible_label,36,0,
+2002,distributed testing: probe,eligible_label,36,0,
+2002,distributed testing: purchase,eligible_label,12,0,
+2002,fraudulent recurring charge,eligible_label,46,0,
+2002,legit,eligible_label,344594,0,
+2002,legit domestic trip,eligible_label,5665,0,
+2002,legit new subscription,eligible_label,834,0,
+2002,legit trip abroad,eligible_label,2936,0,
+2002,network testing wave: probe,eligible_label,510,0,
+2002,network testing wave: purchase,eligible_label,86,0,
+2002,stolen card,eligible_label,79,0,
+2003,IBM's original fraud,ibm_original_fraud,311,0,
+2003,attempt on a blocked card,blocked_card_attempt,428,0,
+2003,breached merchant,eligible_label,61,0,
+2003,card-testing burst,eligible_label,62,0,
+2003,counterfeit card,eligible_label,71,0,
+2003,distributed testing: probe,eligible_label,70,0,
+2003,distributed testing: purchase,eligible_label,24,0,
+2003,fraudulent recurring charge,eligible_label,72,0,
+2003,legit,eligible_label,458336,0,
+2003,legit domestic trip,eligible_label,6898,0,
+2003,legit new subscription,eligible_label,1300,0,
+2003,legit trip abroad,eligible_label,4125,0,
+2003,network testing wave: probe,eligible_label,816,0,
+2003,network testing wave: purchase,eligible_label,150,0,
+2003,stolen card,eligible_label,46,0,
+2004,IBM's original fraud,ibm_original_fraud,607,0,
+2004,attempt on a blocked card,blocked_card_attempt,563,0,
+2004,breached merchant,eligible_label,98,0,
+2004,card-testing burst,eligible_label,125,0,
+2004,counterfeit card,eligible_label,56,0,
+2004,distributed testing: probe,eligible_label,30,0,
+2004,distributed testing: purchase,eligible_label,7,0,
+2004,fraudulent recurring charge,eligible_label,98,0,
+2004,legit,eligible_label,587113,0,
+2004,legit domestic trip,eligible_label,9266,0,
+2004,legit new subscription,eligible_label,1834,0,
+2004,legit trip abroad,eligible_label,5341,0,
+2004,network testing wave: probe,eligible_label,387,0,
+2004,network testing wave: purchase,eligible_label,78,0,
+2004,stolen card,eligible_label,183,0,
+2005,IBM's original fraud,ibm_original_fraud,228,0,
+2005,attempt on a blocked card,blocked_card_attempt,595,0,
+2005,breached merchant,eligible_label,71,0,
+2005,card-testing burst,eligible_label,162,0,
+2005,counterfeit card,eligible_label,115,0,
+2005,distributed testing: probe,eligible_label,100,0,
+2005,distributed testing: purchase,eligible_label,24,0,
+2005,fraudulent recurring charge,eligible_label,111,0,
+2005,legit,eligible_label,735230,0,
+2005,legit domestic trip,eligible_label,11589,0,
+2005,legit new subscription,eligible_label,2491,0,
+2005,legit trip abroad,eligible_label,7193,0,
+2005,network testing wave: probe,eligible_label,678,0,
+2005,network testing wave: purchase,eligible_label,129,0,
+2005,stolen card,eligible_label,153,0,
+2006,IBM's original fraud,ibm_original_fraud,1110,0,
+2006,attempt on a blocked card,blocked_card_attempt,1395,0,
+2006,breached merchant,eligible_label,61,0,
+2006,card-testing burst,eligible_label,263,0,
+2006,counterfeit card,eligible_label,105,0,
+2006,distributed testing: probe,eligible_label,68,0,
+2006,distributed testing: purchase,eligible_label,18,0,
+2006,fraudulent recurring charge,eligible_label,100,0,
+2006,legit,eligible_label,893561,0,
+2006,legit domestic trip,eligible_label,14577,0,
+2006,legit new subscription,eligible_label,3045,0,
+2006,legit trip abroad,eligible_label,8609,0,
+2006,network testing wave: probe,eligible_label,228,0,
+2006,network testing wave: purchase,eligible_label,45,0,
+2006,stolen card,eligible_label,205,0,
+2007,IBM's original fraud,ibm_original_fraud,1879,0,
+2007,attempt on a blocked card,blocked_card_attempt,1475,0,
+2007,breached merchant,eligible_label,94,0,
+2007,card-testing burst,eligible_label,131,0,
+2007,counterfeit card,eligible_label,119,0,
+2007,distributed testing: probe,eligible_label,96,0,
+2007,distributed testing: purchase,eligible_label,21,0,
+2007,fraudulent recurring charge,eligible_label,100,0,
+2007,legit,eligible_label,1047167,0,
+2007,legit domestic trip,eligible_label,17301,0,
+2007,legit new subscription,eligible_label,4056,0,
+2007,legit trip abroad,eligible_label,9179,0,
+2007,network testing wave: probe,eligible_label,367,0,
+2007,network testing wave: purchase,eligible_label,69,0,
+2007,stolen card,eligible_label,207,0,
+2008,IBM's original fraud,ibm_original_fraud,3680,0,
+2008,attempt on a blocked card,blocked_card_attempt,2984,0,
+2008,breached merchant,eligible_label,245,0,
+2008,card-testing burst,eligible_label,290,0,
+2008,counterfeit card,eligible_label,267,0,
+2008,distributed testing: probe,eligible_label,144,0,
+2008,distributed testing: purchase,eligible_label,34,0,
+2008,fraudulent recurring charge,eligible_label,188,0,
+2008,legit,eligible_label,1197468,0,
+2008,legit domestic trip,eligible_label,21396,0,
+2008,legit new subscription,eligible_label,4780,0,
+2008,legit trip abroad,eligible_label,12469,0,
+2008,network testing wave: probe,eligible_label,640,0,
+2008,network testing wave: purchase,eligible_label,108,0,
+2008,stolen card,eligible_label,343,0,
+2009,IBM's original fraud,ibm_original_fraud,1106,0,
+2009,attempt on a blocked card,blocked_card_attempt,1385,0,
+2009,breached merchant,eligible_label,191,0,
+2009,card-testing burst,eligible_label,290,0,
+2009,counterfeit card,eligible_label,158,0,
+2009,distributed testing: probe,eligible_label,129,0,
+2009,distributed testing: purchase,eligible_label,29,0,
+2009,fraudulent recurring charge,eligible_label,170,0,
+2009,legit,eligible_label,1336212,0,
+2009,legit domestic trip,eligible_label,24018,0,
+2009,legit new subscription,eligible_label,6134,0,
+2009,legit trip abroad,eligible_label,13994,0,
+2009,network testing wave: probe,eligible_label,338,0,
+2009,network testing wave: purchase,eligible_label,53,0,
+2009,stolen card,eligible_label,377,0,
+2010,IBM's original fraud,ibm_original_fraud,3833,0,
+2010,attempt on a blocked card,blocked_card_attempt,2120,0,
+2010,breached merchant,eligible_label,237,0,
+2010,card-testing burst,eligible_label,364,0,
+2010,counterfeit card,eligible_label,276,0,
+2010,distributed testing: probe,eligible_label,196,0,
+2010,distributed testing: purchase,eligible_label,45,0,
+2010,fraudulent recurring charge,eligible_label,200,0,
+2010,legit,eligible_label,1466722,0,
+2010,legit domestic trip,eligible_label,26962,0,
+2010,legit new subscription,eligible_label,6778,0,
+2010,legit trip abroad,eligible_label,16490,0,
+2010,network testing wave: probe,eligible_label,480,0,
+2010,network testing wave: purchase,eligible_label,68,0,
+2010,stolen card,eligible_label,286,0,
+2011,IBM's original fraud,ibm_original_fraud,49,0,
+2011,attempt on a blocked card,blocked_card_attempt,1143,0,
+2011,breached merchant,eligible_label,154,0,
+2011,card-testing burst,eligible_label,376,0,
+2011,counterfeit card,eligible_label,343,0,
+2011,distributed testing: probe,eligible_label,229,0,
+2011,distributed testing: purchase,eligible_label,54,0,
+2011,fraudulent recurring charge,eligible_label,141,0,
+2011,legit,eligible_label,1551054,0,
+2011,legit domestic trip,eligible_label,29050,0,
+2011,legit new subscription,eligible_label,8067,0,
+2011,legit trip abroad,eligible_label,17108,0,
+2011,network testing wave: probe,eligible_label,769,0,
+2011,network testing wave: purchase,eligible_label,129,0,
+2011,stolen card,eligible_label,389,0,
+2012,IBM's original fraud,ibm_original_fraud,1327,0,
+2012,attempt on a blocked card,blocked_card_attempt,1913,0,
+2012,breached merchant,eligible_label,381,381,381
+2012,card-testing burst,eligible_label,437,437,437
+2012,counterfeit card,eligible_label,364,364,364
+2012,distributed testing: probe,eligible_label,235,235,235
+2012,distributed testing: purchase,eligible_label,64,64,64
+2012,fraudulent recurring charge,eligible_label,220,220,220
+2012,legit,eligible_label,1587499,1587499,0
+2012,legit domestic trip,eligible_label,30865,30865,0
+2012,legit new subscription,eligible_label,8306,8306,0
+2012,legit trip abroad,eligible_label,18830,18830,0
+2012,network testing wave: probe,eligible_label,533,533,533
+2012,network testing wave: purchase,eligible_label,109,109,109
+2012,stolen card,eligible_label,340,340,340
+2013,IBM's original fraud,ibm_original_fraud,2018,0,
+2013,attempt on a blocked card,blocked_card_attempt,1983,0,
+2013,breached merchant,eligible_label,267,267,267
+2013,card-testing burst,eligible_label,395,395,395
+2013,counterfeit card,eligible_label,521,521,521
+2013,distributed testing: probe,eligible_label,268,268,268
+2013,distributed testing: purchase,eligible_label,59,59,59
+2013,fraudulent recurring charge,eligible_label,262,262,262
+2013,legit,eligible_label,1626256,1626256,0
+2013,legit domestic trip,eligible_label,32211,32211,0
+2013,legit new subscription,eligible_label,8753,8753,0
+2013,legit trip abroad,eligible_label,19816,19816,0
+2013,network testing wave: probe,eligible_label,673,673,673
+2013,network testing wave: purchase,eligible_label,118,118,118
+2013,stolen card,eligible_label,436,436,436
+2014,IBM's original fraud,ibm_original_fraud,1052,0,
+2014,attempt on a blocked card,blocked_card_attempt,1812,0,
+2014,breached merchant,eligible_label,297,297,297
+2014,card-testing burst,eligible_label,356,356,356
+2014,counterfeit card,eligible_label,704,704,704
+2014,distributed testing: probe,eligible_label,192,192,192
+2014,distributed testing: purchase,eligible_label,48,48,48
+2014,fraudulent recurring charge,eligible_label,180,180,180
+2014,legit,eligible_label,1649816,1649816,0
+2014,legit domestic trip,eligible_label,32466,32466,0
+2014,legit new subscription,eligible_label,9121,9121,0
+2014,legit trip abroad,eligible_label,18076,18076,0
+2014,network testing wave: probe,eligible_label,661,661,661
+2014,network testing wave: purchase,eligible_label,112,112,112
+2014,stolen card,eligible_label,521,521,521
+2015,IBM's original fraud,ibm_original_fraud,3271,0,
+2015,attempt on a blocked card,blocked_card_attempt,2777,0,
+2015,breached merchant,eligible_label,176,176,176
+2015,card-testing burst,eligible_label,578,578,578
+2015,counterfeit card,eligible_label,414,414,414
+2015,distributed testing: probe,eligible_label,267,267,267
+2015,distributed testing: purchase,eligible_label,66,66,66
+2015,fraudulent recurring charge,eligible_label,163,163,163
+2015,legit,eligible_label,1674447,1674447,0
+2015,legit domestic trip,eligible_label,33207,33207,0
+2015,legit new subscription,eligible_label,9060,9060,0
+2015,legit trip abroad,eligible_label,20001,20001,0
+2015,network testing wave: probe,eligible_label,473,473,473
+2015,network testing wave: purchase,eligible_label,80,80,80
+2015,stolen card,eligible_label,538,538,538
+2016,IBM's original fraud,ibm_original_fraud,3575,0,
+2016,attempt on a blocked card,blocked_card_attempt,5082,0,
+2016,breached merchant,eligible_label,279,279,279
+2016,card-testing burst,eligible_label,487,487,487
+2016,counterfeit card,eligible_label,450,450,450
+2016,distributed testing: probe,eligible_label,219,219,219
+2016,distributed testing: purchase,eligible_label,71,71,71
+2016,fraudulent recurring charge,eligible_label,224,224,224
+2016,legit,eligible_label,1678055,1678055,0
+2016,legit domestic trip,eligible_label,32346,32346,0
+2016,legit new subscription,eligible_label,9100,9100,0
+2016,legit trip abroad,eligible_label,19157,19157,0
+2016,network testing wave: probe,eligible_label,597,597,597
+2016,network testing wave: purchase,eligible_label,118,118,118
+2016,stolen card,eligible_label,458,458,458
+2017,IBM's original fraud,ibm_original_fraud,240,0,
+2017,attempt on a blocked card,blocked_card_attempt,1429,0,
+2017,breached merchant,eligible_label,228,228,228
+2017,card-testing burst,eligible_label,414,414,414
+2017,counterfeit card,eligible_label,355,355,355
+2017,distributed testing: probe,eligible_label,257,257,257
+2017,distributed testing: purchase,eligible_label,57,57,57
+2017,fraudulent recurring charge,eligible_label,209,209,209
+2017,legit,eligible_label,1700852,1700852,0
+2017,legit domestic trip,eligible_label,34221,34221,0
+2017,legit new subscription,eligible_label,9160,9160,0
+2017,legit trip abroad,eligible_label,20540,20540,0
+2017,network testing wave: probe,eligible_label,279,279,279
+2017,network testing wave: purchase,eligible_label,40,40,40
+2017,stolen card,eligible_label,625,625,625
+2018,IBM's original fraud,ibm_original_fraud,2452,0,
+2018,attempt on a blocked card,blocked_card_attempt,2364,0,
+2018,breached merchant,eligible_label,133,133,133
+2018,card-testing burst,eligible_label,562,562,562
+2018,counterfeit card,eligible_label,523,523,523
+2018,distributed testing: probe,eligible_label,219,219,219
+2018,distributed testing: purchase,eligible_label,56,56,56
+2018,fraudulent recurring charge,eligible_label,169,169,169
+2018,legit,eligible_label,1696685,1696685,0
+2018,legit domestic trip,eligible_label,33060,33060,0
+2018,legit new subscription,eligible_label,9060,9060,0
+2018,legit trip abroad,eligible_label,20571,20571,0
+2018,network testing wave: probe,eligible_label,486,486,486
+2018,network testing wave: purchase,eligible_label,76,76,76
+2018,stolen card,eligible_label,516,516,516
+2019,IBM's original fraud,ibm_original_fraud,2024,0,
+2019,attempt on a blocked card,blocked_card_attempt,2347,0,
+2019,breached merchant,eligible_label,316,316,316
+2019,card-testing burst,eligible_label,460,460,460
+2019,counterfeit card,eligible_label,485,485,485
+2019,distributed testing: probe,eligible_label,196,196,196
+2019,distributed testing: purchase,eligible_label,63,63,63
+2019,fraudulent recurring charge,eligible_label,248,248,248
+2019,legit,eligible_label,1697610,1697610,0
+2019,legit domestic trip,eligible_label,34060,34060,0
+2019,legit new subscription,eligible_label,8972,8972,0
+2019,legit trip abroad,eligible_label,19947,19947,0
+2019,network testing wave: probe,eligible_label,557,557,557
+2019,network testing wave: purchase,eligible_label,117,117,117
+2019,stolen card,eligible_label,558,558,558

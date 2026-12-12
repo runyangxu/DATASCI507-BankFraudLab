@@ -1,0 +1,18 @@
+{% extends "transactions/base.html" %}
+{% block content %}
+<h1>Customer history</h1>
+<ul>{% for entry in customers %}
+  <li><a href="{% url 'customer_detail' entry.pk %}">{{ entry.name }}</a></li>
+{% empty %}<li>No customers have been added.</li>{% endfor %}</ul>
+{% if customer %}
+<h2>{{ customer.name }}</h2>
+<p>Cards: {% for card in customer.cards.all %}{{ card.reference }}{% if not forloop.last %}, {% endif %}{% empty %}None{% endfor %}</p>
+<div class="table-scroll"><table>
+  <thead><tr><th>Transaction</th><th>Card</th><th>Time</th><th>Amount</th><th>Risk</th></tr></thead>
+  <tbody>{% for row in transactions %}
+    <tr><td><a href="{% url 'transaction_detail' row.pk %}">{{ row.reference }}</a></td><td>{{ row.card.reference }}</td>
+    <td>{{ row.timestamp }}</td><td>{{ row.amount }}</td><td>{{ row.risk.decision }}</td></tr>
+  {% empty %}<tr><td colspan="5">No transactions.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endif %}
+{% endblock %}

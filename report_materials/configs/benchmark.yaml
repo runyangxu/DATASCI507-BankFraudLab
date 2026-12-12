@@ -1,0 +1,30 @@
+defaults:
+  scope: all_user
+  feature_set: strict
+  length: 32
+  fraction: 1.0
+  seed: 507
+pretraining:
+  examples: 250000
+  epochs: 3
+  batch_size: 64
+  encoder: {width: 64, heads: 4, depth: 2, dropout: 0.1}
+models:
+  logistic: {max_iter: 150, C: 1.0}
+  xgboost: {rounds: 250, patience: 20, max_depth: 6, eta: 0.15, max_bin: 128}
+  mlp: &tabular {width: 64, learning_rate: 0.001, epochs: 5, batch_size: 512}
+  tabm: {<<: *tabular, members: 8}
+  lstm: &sequential {width: 64, depth: 2, heads: 4, learning_rate: 0.001, epochs: 5, batch_size: 256}
+  toloka_transformer: *sequential
+  tabbert_mlp: *sequential
+  tabbert_lstm: *sequential
+  tabbert_tabm: {<<: *sequential, members: 8}
+  tabbert_transformer: *sequential
+tasks:
+  T1: {scope: [current, same_card, other_card, all_user]}
+  T2: {feature_set: [strict, full]}
+  T3: {length: [10, 32, 64, 128]}
+  T4: {fraction: [0.01, 0.1, 0.5, 1.0]}
+tuning:
+  logistic: {C: [0.1, 1.0, 10.0]}
+  xgboost: {max_depth: [4, 6, 8], eta: [0.08, 0.15]}

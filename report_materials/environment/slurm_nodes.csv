@@ -1,0 +1,5 @@
+node,partition,logical_cpus,node_memory_mib,gres,slurm_features
+c0703a-s1,hpg-default,128,1028000,,"hpg3,amd,rome,infiniband,el9"
+c0709a-s12,hpg-milan,64,512000,,"hpg3,amd,milan,infiniband,el9"
+c0910a-s25,hpg-b200,112,2059000,gpu:b200:8(S:0-1),"ai2,su2,intel,emerald,infiniband,gpu,b200,el9"
+c0800a-s5,hpg-rtx6000,128,1546200,"gpu:rtx_pro_6000:8(S:0-1,4-5)","amd,turin,infiniband,gpu,rtx6000,el9"

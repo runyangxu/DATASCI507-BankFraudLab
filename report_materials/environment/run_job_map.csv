@@ -1,0 +1,111 @@
+id,job_id,log,gpu,torch,cuda
+logistic-e77ffd764d72,54391774,train-logistic-54391774.log,,,
+xgboost-2c8927152c30,54391773,train-xgboost-54391773.log,,,
+mlp-ea1747f96a1f,54533792_0,gpu-benchmark-54533792_0.log,NVIDIA B200,2.9.1+cu128,12.8
+tabm-35d4ab00f703,54533792_1,gpu-benchmark-54533792_1.log,NVIDIA B200,2.9.1+cu128,12.8
+lstm-b38aa6c426be,54533792_2,gpu-benchmark-54533792_2.log,NVIDIA B200,2.9.1+cu128,12.8
+toloka_transformer-ac36d7346f67,54533792_3,gpu-benchmark-54533792_3.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_mlp-1f63cb98bf70,54533792_4,gpu-benchmark-54533792_4.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_lstm-362360022272,54533792_5,gpu-benchmark-54533792_5.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_tabm-32b44a5a27a8,54533792_6,gpu-benchmark-54533792_6.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_transformer-f6e6d8b4464f,54533792_7,gpu-benchmark-54533792_7.log,NVIDIA B200,2.9.1+cu128,12.8
+logistic-0a41057d5f11,54533813_1,cpu-logistic-54533813_1.log,,,
+xgboost-a69e57ee4f79,54392039_1,t1-xgboost-54392039_1.log,,,
+mlp-d50c9f91be7f,54533792_8,gpu-benchmark-54533792_8.log,NVIDIA B200,2.9.1+cu128,12.8
+tabm-f3b30895a4a7,54533792_9,gpu-benchmark-54533792_9.log,NVIDIA B200,2.9.1+cu128,12.8
+lstm-c90bac103e26,54533792_10,gpu-benchmark-54533792_10.log,NVIDIA B200,2.9.1+cu128,12.8
+toloka_transformer-074d3ac57917,54533792_11,gpu-benchmark-54533792_11.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_mlp-5e79d3335957,54533792_12,gpu-benchmark-54533792_12.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_lstm-6016519bb530,54533792_13,gpu-benchmark-54533792_13.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_tabm-6ce937b3ba5c,54533792_14,gpu-benchmark-54533792_14.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_transformer-1d17d809eeb4,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+logistic-2a269d8de6d0,54533813_2,cpu-logistic-54533813_2.log,,,
+xgboost-e241ea68bb59,54392039_2,t1-xgboost-54392039_2.log,,,
+mlp-24a77d39eb1c,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+tabm-5460bd4bef50,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+lstm-7e81b52b2c38,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+toloka_transformer-c50e27c7a89a,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_mlp-eff23920eabc,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_lstm-09a54f1bddc4,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_tabm-73c548012f7f,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_transformer-d0e7eb9dd4ff,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+logistic-61955a16e4b1,54533813_3,cpu-logistic-54533813_3.log,,,
+xgboost-f54c460aa2f2,54392039_3,t1-xgboost-54392039_3.log,,,
+mlp-0256753f1672,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+tabm-1f3fcfa8b4d2,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+lstm-ebbf00ebee03,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+toloka_transformer-bad5b628e301,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_mlp-964172719613,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_lstm-99e59a65c3b7,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_tabm-055e5c757ebe,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_transformer-5be2e975fa51,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+logistic-5a98cc869790,54533813_4,cpu-logistic-54533813_4.log,,,
+xgboost-1ee855f2c888,54392221_4,benchmark-xgboost-54392221_4.log,,,
+mlp-34852fa5fde8,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+tabm-082f03618d3e,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+lstm-040e90fd566b,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+toloka_transformer-0db8292c416e,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_mlp-a957dea6a677,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_lstm-0834ba16ebe1,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_tabm-f48c40070272,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_transformer-026ef2badd27,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+logistic-26f025872957,54533813_5,cpu-logistic-54533813_5.log,,,
+xgboost-6eed9943c2f4,54392221_5,benchmark-xgboost-54392221_5.log,,,
+mlp-b565be4db2ef,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+tabm-b792c8cd8081,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+lstm-303f51bc560f,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+toloka_transformer-9df0c66ae6e2,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_mlp-d216e6f9a3fe,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_lstm-02c7b8193e98,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_tabm-852d3ba198ad,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_transformer-f2a71e598307,54558963_0,gpu-continuous-54558963_0.log,NVIDIA B200,2.9.1+cu128,12.8
+logistic-67874900be6b,54533813_6,cpu-logistic-54533813_6.log,,,
+xgboost-f921970013f5,54392221_6,benchmark-xgboost-54392221_6.log,,,
+mlp-401c5b322a06,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabm-8c2dee33cbc9,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+lstm-432211e4fdae,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+toloka_transformer-2178ab035057,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabbert_mlp-214d8005a6b7,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabbert_lstm-5d0fdcf3883d,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabbert_tabm-898d98a7d595,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabbert_transformer-bd767f8ee28a,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+logistic-0ebe4df40a29,54533813_7,cpu-logistic-54533813_7.log,,,
+xgboost-0ee9fd4a42ca,54392221_7,benchmark-xgboost-54392221_7.log,,,
+mlp-c569b15a6c67,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabm-993c49f0ee8e,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+lstm-96692b848068,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+toloka_transformer-c3446806763d,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabbert_mlp-f76a96e27aa5,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabbert_lstm-4f2952b355e0,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabbert_tabm-cc5cc50eb990,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabbert_transformer-548429ee5647,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+logistic-143b81f698c1,54533813_8,cpu-logistic-54533813_8.log,,,
+xgboost-b78adf5d43b5,54392221_8,benchmark-xgboost-54392221_8.log,,,
+mlp-da66776749fc,54392292,train-mlp-54392292.log,,,
+tabm-935faf719127,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+lstm-ff6382b1f84e,54454865_0,large-gpu-54454865_0.log,NVIDIA B200,2.9.1+cu128,12.8
+toloka_transformer-835169aedbe6,54454865_1,large-gpu-54454865_1.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_mlp-63e310b45b7f,54454865_2,large-gpu-54454865_2.log,NVIDIA B200,2.9.1+cu128,12.8
+tabbert_lstm-3a466e1f7336,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabbert_tabm-fce316b92455,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabbert_transformer-b5b27ba32112,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+logistic-0a216a052b96,54533813_9,cpu-logistic-54533813_9.log,,,
+xgboost-f9819395e190,54392221_9,benchmark-xgboost-54392221_9.log,,,
+mlp-ab7aa2277521,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabm-35c7011ed2b3,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+lstm-23e85dbd7037,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+toloka_transformer-9772a1920845,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabbert_mlp-7bbddc15448f,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabbert_lstm-63b4826de73c,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabbert_tabm-8b5a3669cdac,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabbert_transformer-0e203611e95b,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+logistic-0878db31abca,54533813_10,cpu-logistic-54533813_10.log,,,
+xgboost-f851bdabd144,54392221_10,benchmark-xgboost-54392221_10.log,,,
+mlp-e939651edfdc,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabm-5499cac273b7,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+lstm-29ab1dc11a50,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+toloka_transformer-a4d137dcb5b1,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabbert_mlp-ba2ff5b8aba5,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabbert_lstm-2e7681b09d23,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabbert_tabm-b31e231ecc11,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8
+tabbert_transformer-8c60e38094f3,54558963_1,gpu-continuous-54558963_1.log,NVIDIA RTX PRO 6000 Blackwell Server Edition,2.9.1+cu128,12.8

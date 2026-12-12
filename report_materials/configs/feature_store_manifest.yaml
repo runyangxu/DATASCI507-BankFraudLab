@@ -1,0 +1,31 @@
+format: 1
+revision: 71136b34bbb14fc7b6e96de86f3a8dc9c6d9ef2a
+observed_rows: 24592473
+numeric_columns:
+- amount
+- log_amount
+- refund
+- amount_cents
+- round_10
+- round_100
+- micro_amount
+- hour
+- minute
+- weekday
+- month
+- weekend
+- clock_sin
+- clock_cos
+- weekday_sin
+- weekday_cos
+- month_sin
+- month_cos
+category_columns:
+- payment_method
+- grouped_mcc
+- raw_mcc
+- merchant_id
+- merchant_city
+- merchant_state
+source_columns_unavailable:
+- merchant_zip

@@ -1,0 +1,11 @@
+model,id,validation_ap
+toloka_transformer,toloka_transformer-c3446806763d,0.6488313975033162
+lstm,lstm-c90bac103e26,0.6208868622089752
+tabbert_transformer,tabbert_transformer-1d17d809eeb4,0.6151422152019294
+tabbert_lstm,tabbert_lstm-6016519bb530,0.5953080419984215
+xgboost,xgboost-a69e57ee4f79,0.5757817649688706
+mlp,mlp-d50c9f91be7f,0.5606313714687156
+tabm,tabm-f3b30895a4a7,0.558990509463109
+tabbert_mlp,tabbert_mlp-a957dea6a677,0.4162127242955739
+tabbert_tabm,tabbert_tabm-f48c40070272,0.4087887974538492
+logistic,logistic-5a98cc869790,0.33354267226076106

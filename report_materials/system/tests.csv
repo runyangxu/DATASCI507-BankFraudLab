@@ -1,0 +1,25 @@
+check,status,observed
+Anonymous web page redirects to login,PASS,302
+Anonymous request receives API permission denial,PASS,403
+Authenticated transaction form renders,PASS,GET /
+Real model scores API transaction,PASS,"201 {'id': 1, 'reference': 'DEMO-1001', 'card': 1, 'timestamp': '2019-06-10T10:15:00', 'amount': '41.00', 'payment_method': 'chip', 'mcc': 5411, 'merchant_id': 12345, 'merchant_city': 'Gainesville', 'merchant_state': 'FL', 'declined': False, 'risk': {'model_id': 'toloka_transformer-c3446806763d', 'score': 0.00030126937781460583, 'decision': 'APPROVE', 'review_threshold': 0.02551443502306938, 'hold_threshold': 0.36555758118629456, 'scored_at': '2026-12-10T21:30:40.477821'}}"
+Authenticated transaction list includes stored risk,PASS,200
+Duplicate reference rejected without extra row,PASS,400 {'reference': ['transaction with this reference already exists.']}
+Out-of-range MCC rejected,PASS,400 {'mcc': ['Ensure this value is less than or equal to 9999.']}
+Web form scores and redirects,PASS,302 /transactions/2/
+Transaction decision page shows scored model,PASS,200
+Customer API exposes scored transactions across both cards,PASS,200
+Customer web history displays both cards,PASS,/customers/1/
+Performance renders saved benchmark metrics,PASS,200 body=67424 bytes
+Risk administration page renders,PASS,GET risk policy list
+Decline visible only after observation,PASS,"equal timestamp excluded, later timestamp included"
+Decision boundary uses inclusive review and hold,PASS,"0.19 APPROVE, 0.20 REVIEW, 0.80 HOLD"
+Reversed policy thresholds rejected,PASS,review=0.9; hold=0.1
+Overrides persist decision and thresholds,PASS,"201 {'model_id': 'toloka_transformer-c3446806763d', 'score': 0.0012980123283341527, 'decision': 'HOLD', 'review_threshold': 0.0, 'hold_threshold': 0.0, 'scored_at': '2026-12-10T21:30:40.760184'}"
+Missing bundle returns 503 and leaves no partial record,PASS,503
+Screenshot 01-login,PASS,Chrome exit 0
+Screenshot 02-transaction,PASS,Chrome exit 0
+Screenshot 03-decision,PASS,Chrome exit 0
+Screenshot 04-customer-history,PASS,Chrome exit 0
+Screenshot 05-performance,PASS,Chrome exit 0
+Screenshot 06-risk-administration,PASS,Chrome exit 0

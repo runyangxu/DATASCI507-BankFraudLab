@@ -1,0 +1,7 @@
+{% extends "transactions/base.html" %}
+{% block content %}
+<h1>Sign in</h1>
+<form method="post">
+  {% csrf_token %}<fieldset>{{ form.as_p }}<button>Sign in</button></fieldset>
+</form>
+{% endblock %}

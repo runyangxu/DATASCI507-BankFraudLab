@@ -1,0 +1,11 @@
+{% extends "transactions/base.html" %}
+{% block content %}
+<h1>{{ transaction.reference }}</h1>
+<div class="panel">
+  <div class="score">{{ transaction.risk.score|floatformat:4 }}</div>
+  <dl><dt>Decision</dt><dd>{{ transaction.risk.decision }}</dd>
+      <dt>Model</dt><dd>{{ transaction.risk.model_id }}</dd>
+      <dt>Card</dt><dd>{{ transaction.card.reference }}</dd>
+      <dt>Amount</dt><dd>{{ transaction.amount }}</dd></dl>
+</div>
+{% endblock %}
